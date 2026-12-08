@@ -27,3 +27,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Created [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Added candidates: Claude Managed Agents, NVIDIA OpenShell, OpenTelemetry (OTel) GenAI Traces, Prompt Injection Defense
+
+## 2026-12-08T00:37:33.399Z — cleanup-footnotes
+
+- Collapsed footnotes in [wiki/agent-harness-design.md](wiki/agent-harness-design.md) (17 → 2)
+- Collapsed footnotes in [wiki/agent-skills.md](wiki/agent-skills.md) (13 → 1)
+- Collapsed footnotes in [wiki/agent-trust-and-security.md](wiki/agent-trust-and-security.md) (26 → 1)
+- Collapsed footnotes in [wiki/agentic-codebase-migrations.md](wiki/agentic-codebase-migrations.md) (24 → 1)
+- Collapsed footnotes in [wiki/coding-agent-benchmarking.md](wiki/coding-agent-benchmarking.md) (13 → 2)
