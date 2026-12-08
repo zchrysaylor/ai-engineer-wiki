@@ -43,3 +43,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Added candidates: Agent Memory Management, Agentic Security Incident Response, Databricks Lakebase & Neon
+
+## 2026-12-08T22:01:04.468Z — integrate-8ySD9XA19_Y
+
+- Integrated [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidates: eve (Vercel), Durable Serverless Agent Workflows, Human-in-the-Loop Agent Approvals

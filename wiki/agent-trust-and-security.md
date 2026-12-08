@@ -12,6 +12,7 @@ updated: 2026-12-08
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
+  - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
 ---
 
 # Agent Trust and Security
@@ -60,9 +61,10 @@ In Claude Managed Agents, appropriate trust is calibrated across six dimensions:
 | **Memory** | Read-only where persistence is not required |
 | **Budget** | Sized specifically to the run |
 
-Three architectural patterns enforce these boundaries:
+Four architectural patterns enforce these boundaries:
 
-- **Credential Vault**: Real API keys are kept out of both the agent loop and the execution sandbox; the sandbox receives only placeholders, and the Vault injects real credentials at the network egress boundary for authorized hosts.[^1] (This mirrors the host-side security proxy pattern discussed in [Agent Harness Design](./agent-harness-design.md).)
+- **Credential Vault and host/sandbox decoupling**: Real API keys are kept out of both the agent loop and the execution sandbox; in Claude Managed Agents, the sandbox receives only placeholders and the Vault injects real credentials at the network egress boundary for authorized hosts.[^1] Owen Kephart of Vercel (2026-12-08) emphasizes the same isolation boundary in `eve`: placing the agent loop, tools, code execution, and API credentials inside a single sandbox creates a severe flaw because model-generated bash or Python scripts can read environment secrets.[^3] Instead, `eve` decouples the host process (agent loop, harness logic, and credentials) from an isolated `Vercel Sandbox` for untrusted code execution and injects external API credentials (such as GitHub tokens) at a host-process proxy.[^3] (See also host-side security proxies in [Agent Harness Design](./agent-harness-design.md).)
+- **Per-user identity binding**: In multi-user enterprise channels, shared service accounts force a tradeoff where broad permissions expose sensitive systems while narrow permissions render the agent ineffective.[^3] Scoping agent tool permissions directly to the invoking user's OAuth credentials (such as user-specific Notion tokens via `Vercel Connect`) prevents privilege escalation across users.[^3]
 - **Self-hosted sandboxes with MCP tunnels**: Pairing customer-hosted sandboxes with a private MCP tunnel to a hosted agent loop keeps code execution, files, and private networks inside the customer's cloud rather than routing MCP traffic over the public internet.[^1]
 - **Tiered Base and Ceiling Policies**: Built with NVIDIA OpenShell and Claude Managed Agents (referenced in `anthropics/claude-quickstarts` at `managed-agents/self-hosted-sandboxes/openshell-policy`), YAML policies define a minimal **Base policy** (allowed domains, paths, HTTP methods, and executables), a human-signed **Ceiling policy** (absolute maximum permitted scope), and dynamic per-session policies in between.[^1] Agents can request expanded access up to—never beyond—the ceiling (such as allowing `example.com` while blocking `github.com`), earn promotion from `ask` to `auto` after a clean track record (for example, 50 checked sessions without human intervention), suffer immediate demotion back to `ask` on a single escalation, and have unused permissions shrunk back toward the base.[^1]
 
@@ -70,9 +72,9 @@ Three architectural patterns enforce these boundaries:
 
 Because `always_ask` policies cause human approval fatigue and `always_allow` removes safeguards, production systems rely on `auto` (automated check-then-run) combined with online checks, offline audits, and telemetry:[^1]
 
-- **Online checks**: Input probes and action classifiers evaluate live calls to run, deny, or pause them in real time.[^1] Teams can insert custom logic via **Claude Enterprise Inference Hooks** (synchronous webhooks called before model inference and before tool execution that return allow/deny decisions, e.g., blocking credit card numbers) or **Managed Agents custom approval handlers** (using `always_ask` to pause a stateful session until customer code returns allow/deny).[^1]
+- **Online checks**: Input probes and action classifiers evaluate live calls to run, deny, or pause them in real time.[^1] Teams can insert custom logic via **Claude Enterprise Inference Hooks** (synchronous webhooks called before model inference and before tool execution that return allow/deny decisions, e.g., blocking credit card numbers) or **Managed Agents custom approval handlers** (using `always_ask` to pause a stateful session until customer code returns allow/deny).[^1] In enterprise chat harnesses like Vercel's `eve`, tool-level human-in-the-loop approval rules render interactive Slack Block Kit Approve/Deny cards and suspend serverless execution via Vercel Workflow SDK until a human sign-off event resumes the workflow.[^3]
 - **Offline session auditing**: A four-step post-hoc pipeline for Managed Agents and the Agent SDK reviews full session transcripts: (1) **Describe** the policy (job, base, ceiling), (2) **Flag** violations using deterministic code comparing each call against grants, (3) **Read** every session with Claude to surface ranked escalations, and (4) **Act** by having humans review escalations and tighten bounds.[^1]
-- **OpenTelemetry (OTel) GenAI traces**: Exportable directly from the Claude dashboard using GenAI semantic conventions, emitting session, model-call, and tool-call spans to observability platforms such as Sentry for alerting.[^1]
+- **Telemetry and data privacy**: Claude dashboards export **OpenTelemetry (OTel) GenAI traces** using GenAI semantic conventions, emitting session, model-call, and tool-call spans to observability platforms such as Sentry for alerting.[^1] For privacy governance in `eve`, tracing and durable session logs are encrypted at rest, and individual workflow execution records can be deleted via Vercel management APIs or dashboard controls.[^3]
 
 ### Layer 4: Respond — Blast Radius Containment and Security Auditing
 
@@ -88,8 +90,9 @@ Beyond containing misbehaving agents, Ankit Mathur of Databricks describes apply
 
 ## Tradeoffs & Open Questions
 
-- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration.[^1] Avilla (2026-12-06) addresses this tension through automated check-then-run (`auto`), tiered policy ceilings, and evidence-driven promotion/demotion[^1], whereas Mathur (2026-12-08) emphasizes removing human approval bottlenecks and stale PR checks altogether by running agents inside copy-on-write branchable sandboxes and validating changes via post-merge reality simulation.[^2]
+- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration.[^1] Avilla (2026-12-06) addresses this tension through automated check-then-run (`auto`), tiered policy ceilings, and evidence-driven promotion/demotion[^1]; Mathur (2026-12-08) emphasizes removing human approval bottlenecks and stale PR checks altogether by running agents inside copy-on-write branchable sandboxes and validating changes via post-merge reality simulation[^2]; and Kephart (2026-12-08) applies targeted tool-level human-in-the-loop approvals via interactive chat cards backed by durable serverless suspension so waiting for human sign-off frees compute rather than idling always-on VMs.[^3]
 - **Building ahead of capability jumps**: Avilla argues that teams must build trustworthy-by-default infrastructure ahead of more capable models arriving on a 3-to-6-month horizon rather than retrofitting security after incidents such as "Black October."[^1]
 
 [^1]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
+[^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).

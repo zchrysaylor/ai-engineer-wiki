@@ -1,17 +1,19 @@
 ---
 title: Agent Harness Design
-summary: Architectural principles, empirical tradeoffs, and the evolution of AI agent harnesses from multi-tool scaffolding to minimal bash and typed code-execution environments.
+summary: Architectural principles, empirical tradeoffs, and the evolution of AI agent harnesses across minimal coding environments and enterprise multi-user systems.
 tags:
   - coding-agents
   - agent-harness
   - tool-use
   - token-efficiency
   - mcp
+  - enterprise-agents
 updated: 2026-12-08
 sources:
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
+  - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
 ---
 
 # Agent Harness Design
@@ -73,15 +75,38 @@ Minimal harnesses yield major token and cost reductions—primarily when paired 
 Looking ahead from bash-only agents, Schmid predicts harnesses will evolve toward a single typed code-execution tool (**code mode**) running TypeScript or Python alongside bash for files and processes.[^1] Under this pattern:[^1]
 
 - **Typed MCP schemas**: Model Context Protocol (MCP) schemas provide typed inputs and outputs inside the sandbox so the agent can write compact scripts that chain multiple API calls in a single turn and return only a short summary to context.[^1]
-- **Host-side security proxies**: Credentials and security policies are enforced at a host-side proxy rather than by parsing opaque bash command strings, keeping secrets out of the execution sandbox.[^1] CJ Avilla of Anthropic describes a closely related Credential Vault pattern in [Agent Trust and Security](./agent-trust-and-security.md), where the execution sandbox receives only placeholder values and real API keys are injected at the network egress boundary for authorized hosts.[^2]
+- **Host-side security proxies**: Credentials and security policies are enforced at a host-side proxy rather than by parsing opaque bash command strings, keeping secrets out of the execution sandbox.[^1] CJ Avilla of Anthropic describes a closely related Credential Vault pattern in [Agent Trust and Security](./agent-trust-and-security.md), where the execution sandbox receives only placeholder values and real API keys are injected at the network egress boundary for authorized hosts.[^2] Owen Kephart of Vercel reinforces this boundary in the `eve` harness, decoupling the host process (agent loop, harness logic, and credentials) from an isolated execution sandbox (`Vercel Sandbox`) and injecting external API credentials (such as GitHub tokens) at a host-process proxy.[^4]
+
+## Enterprise and Multi-User Agent Harnesses
+
+While an AI agent is foundationally a while-loop querying an LLM, streaming responses, and invoking tools until a task completes, scaling agents across an organization introduces harness requirements beyond local terminal scripts.[^4] Owen Kephart of Vercel illustrates this with **`eve`**, an open-source agent harness framework built on Vercel AI SDK, AI Gateway, Vercel Connect, Vercel Sandbox, and Workflow SDK.[^4] Internal and external deployments fall into five primary archetypes: company agents (such as Vercel's Slack-based "company brain" for coding, data analysis, policy search, customer research, slide creation, and incident response), software factories (converting issues into pull requests), in-app agents (web/voice), agents-as-a-service (SMS/iMessage), and personal agents.[^4]
+
+### Directory-Based Agent Anatomy
+
+In `eve`, an agent is represented as a directory containing:[^4]
+
+- **`agent.ts` and `instructions.md`**: Core model configuration and behavioral instructions.[^4]
+- **Modular TypeScript tools**: Files exporting `defineTool` with a description, Zod input schema, and `execute` function, where the filename defines the tool's name.[^4]
+- **Skill modules (`SKILL.md`) and channel adapters (`agent/channels/slack.ts`)**: Reusable instructions and transport-specific integration code.[^4]
+
+### Core Enterprise Harness Responsibilities
+
+Moving from local prototypes to multi-user enterprise deployments requires the harness to manage several cross-cutting concerns:[^4]
+
+- **Channels and presentation layers**: Handling webhooks, authentication flows, ambient listening rules, and interactive UI frameworks such as Slack Block Kit and Microsoft Teams Adaptive Cards out of the box.[^4]
+- **Per-user identity**: Binding tool permissions directly to the invoking user's OAuth credentials (via `Vercel Connect`) rather than shared service accounts (see [Agent Trust and Security](./agent-trust-and-security.md)).[^4]
+- **Durable serverless workflows**: Recording step-by-step event logs and session state via Vercel Workflow SDK (or Postgres backends) rather than relying on raw chat histories or always-on VMs, allowing serverless compute to suspend during idle periods or human-in-the-loop approval waits and resume on incoming events.[^4]
+- **Host/sandbox isolation**: Keeping the agent loop, harness logic, and API credentials in the host process while running untrusted shell commands and model-generated scripts inside an isolated `Vercel Sandbox` without secret access.[^4]
+- **Regression evaluations and self-modification**: Providing an evaluation suite (`eve eval`) with assertions and LLM-as-a-judge checks to catch prompt regressions or context bloat when adding tools and skills, alongside a self-modifying CLI (`eve dev`) that lets developers instruct an agent in natural language to add tools, switch models, attach channels, and deploy.[^4]
 
 ## Tradeoffs & Practical Guidelines
 
 - **Smaller models do not yet unlock bash-only gains**: Models that step sequentially through single commands per turn (such as Gemini 3.5 Flash on refactoring tasks) perform nearly identically with bash-only and structured tools.[^1]
 - **Missing multimodal tools hurt efficiency**: Running pure bash without a media viewer (`view_media`) reduced cache hit rate (72% vs. 89%) and more than doubled per-task cost ($5.33 vs. $2.33) on the 350+ task suite compared to Bash + media.[^1]
 - **Iterative deletion**: Whenever a new model ships, Schmid recommends rebuilding, deleting a harness layer, re-running evaluations, and tracking tokens per solved task alongside accuracy.[^1]
-- **Single-host Unix primitives vs. branchable multi-agent infrastructure**: While Schmid (2026-12-07) replaces bespoke subagent orchestration and memory tools with background bash invocations and plain markdown files on disk[^1], Ankit Mathur of Databricks (2026-12-08) argues that scaling parallel multi-agent workforces over shared production data and team memory requires branchable platform infrastructure—copy-on-write conversation history, isolated memory branches consolidated via offline "dreaming," and smart-synced branchable sandbox filesystems (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^3]
+- **Minimal local coding harnesses vs. enterprise and multi-agent infrastructure**: Schmid (2026-12-07) advocates deleting scaffolding down to a single bash tool, plain markdown files on disk, and background bash subagents for coding tasks.[^1] By contrast, more recent enterprise talks highlight infrastructure layers that models do not absorb: Ankit Mathur of Databricks (2026-12-08) argues that parallel multi-agent workforces over shared production data and team memory require branchable copy-on-write infrastructure (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md))[^3], while Owen Kephart of Vercel (2026-12-08) shows that multi-user enterprise agents embedded in Slack and Teams require harness layers for channel presentation, per-user identity, durable serverless suspension, interactive approvals, and regression evals.[^4]
 
 [^1]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
 [^2]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
 [^3]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
+[^4]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).

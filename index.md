@@ -2,7 +2,7 @@
 
 ## Wiki Pages
 
-- [Agent Harness Design](wiki/agent-harness-design.md) — Architectural principles, empirical tradeoffs, and the evolution of AI agent harnesses from multi-tool scaffolding to minimal bash and typed code-execution environments.
+- [Agent Harness Design](wiki/agent-harness-design.md) — Architectural principles, empirical tradeoffs, and the evolution of AI agent harnesses across minimal coding environments and enterprise multi-user systems.
 - [Agent Skills](wiki/agent-skills.md) — Reusable and disposable context instruction sets that guide AI coding agents through architectural conventions and codebase transformations.
 - [Agent Trust and Security](wiki/agent-trust-and-security.md) — Conceptual foundations and a four-layer engineering architecture (Model, Bound, Watch, Respond) for building trustworthy-by-default AI agent systems.
 - [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md) — Methodologies, failure modes, and empirical benchmarks for executing large-scale codebase migrations with AI coding agents.
@@ -11,6 +11,7 @@
 
 ## Source Notes
 
+- [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), AI Engineer, 2026-12-08.
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
