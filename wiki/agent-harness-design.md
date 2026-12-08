@@ -10,6 +10,7 @@ tags:
 updated: 2026-12-08
 sources:
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
+  - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
 ---
 
 # Agent Harness Design
@@ -71,7 +72,7 @@ Minimal harnesses yield major token and cost reductions—primarily when paired 
 Looking ahead from bash-only agents, Schmid predicts harnesses will evolve toward a single typed code-execution tool (**code mode**) running TypeScript or Python alongside bash for files and processes.[^schmid-code-mode] Under this pattern:[^schmid-code-mode]
 
 - **Typed MCP schemas**: Model Context Protocol (MCP) schemas provide typed inputs and outputs inside the sandbox so the agent can write compact scripts that chain multiple API calls in a single turn and return only a short summary to context.[^schmid-code-mode]
-- **Host-side security proxies**: Credentials and security policies are enforced at a host-side proxy rather than by parsing opaque bash command strings, keeping secrets out of the execution sandbox.[^schmid-code-mode]
+- **Host-side security proxies**: Credentials and security policies are enforced at a host-side proxy rather than by parsing opaque bash command strings, keeping secrets out of the execution sandbox.[^schmid-code-mode] CJ Avilla of Anthropic describes a closely related Credential Vault pattern in [Agent Trust and Security](./agent-trust-and-security.md), where the execution sandbox receives only placeholder values and real API keys are injected at the network egress boundary for authorized hosts.[^avilla-vault]
 
 ## Tradeoffs & Practical Guidelines
 
@@ -95,3 +96,4 @@ Looking ahead from bash-only agents, Schmid predicts harnesses will evolve towar
 [^schmid-future-metrics]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) ([13:09](https://youtu.be/AnUH-wLTizU?t=789)).
 [^schmid-code-mode]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) ([13:56](https://youtu.be/AnUH-wLTizU?t=836)).
 [^schmid-rename-compare]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) ([12:19](https://youtu.be/AnUH-wLTizU?t=739)).
+[^avilla-vault]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) ([15:36](https://youtu.be/_uyN-ie7L9g?t=936)).

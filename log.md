@@ -20,3 +20,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Created [Agent Harness Design](wiki/agent-harness-design.md)
 - Promoted candidate to [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
 - Added candidates: Agentic Post-Training (RL), Code Mode Execution & MCP, Gemini Decisions API
+
+## 2026-12-08T00:28:28.112Z — integrate-_uyN-ie7L9g
+
+- Integrated [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md)
+- Created [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Added candidates: Claude Managed Agents, NVIDIA OpenShell, OpenTelemetry (OTel) GenAI Traces, Prompt Injection Defense
