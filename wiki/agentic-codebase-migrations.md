@@ -8,7 +8,7 @@ tags:
   - refactoring
 updated: 2026-12-08
 sources:
-  - 2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
+  - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
 ---
 
 # Agentic Codebase Migrations
@@ -82,4 +82,4 @@ Poehnelt distills the empirical findings into a checklist for AI-driven migratio
 - **Unfinished migrations compound slop**: Leaving a migration partially complete is actively worse than not starting, because dual patterns and partial abstractions multiply technical debt.[^1]
 - **Token and tool-call overhead**: Pairing skills with rules increases agent activity and token volume (40.8M median tokens for Skills + Rules vs. 17.9M for baseline), though throwaway skills with rules achieved 100% completion at a lower median cost ($16.81) than permanent skills with rules ($18.38).[^1]
 
-[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2024-11-10 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
+[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).

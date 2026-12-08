@@ -13,5 +13,5 @@
 
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
-- [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2024-11-10.
+- [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.

@@ -8,7 +8,7 @@ tags:
   - token-efficiency
 updated: 2026-12-08
 sources:
-  - 2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
+  - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
 ---
 
@@ -54,5 +54,5 @@ Inspecting raw execution traces and session timelines surfaces structural differ
 - **Multi-domain task suites**: Schmid's 350+ task suite spanned coding, terminal, and office work to stress-test harnesses beyond pure text editing (for example, exposing the need for a media viewer when inspecting PNG binaries).[^2]
 - **Controlled variable swaps**: Using a configurable harness (`pi`) to swap models and tool configurations on identical prompts isolates whether gains come from the model or the harness—for instance, showing a 34% token reduction from upgrading Gemini 4 Argon to Carbon on an unchanged bash-only harness alongside a +39% swing from harness choice on the same model.[^2]
 
-[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2024-11-10 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
+[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
 [^2]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).

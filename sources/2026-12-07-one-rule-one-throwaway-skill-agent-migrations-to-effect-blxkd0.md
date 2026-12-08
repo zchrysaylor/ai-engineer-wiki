@@ -2,7 +2,7 @@
 videoId: "BLXKd0IUqM8"
 title: "One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep"
 channel: "AI Engineer"
-published: 2024-11-10
+published: 2026-12-07
 speakers:
   - "Justin Poehnelt"
 event: "AI Engineer Code Summit"
@@ -11,7 +11,7 @@ url: "https://www.youtube.com/watch?v=BLXKd0IUqM8"
 
 # One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep[^source]
 
-[^source]: Justin Poehnelt, "One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep," AI Engineer (AI Engineer Code Summit), 2024-11-10, YouTube video, https://www.youtube.com/watch?v=BLXKd0IUqM8.
+[^source]: Justin Poehnelt, "One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep," AI Engineer (AI Engineer Code Summit), 2026-12-07, YouTube video, https://www.youtube.com/watch?v=BLXKd0IUqM8.
 
 ## Summary
 

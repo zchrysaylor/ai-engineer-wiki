@@ -9,7 +9,7 @@ Append-only log of every wiki integration and permanent source failure.
 
 ## 2026-12-08T00:20:09.569Z — integrate-BLXKd0IUqM8
 
-- Integrated [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md)
+- Integrated [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md)
 - Created [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md)
 - Created [Agent Skills](wiki/agent-skills.md)
 - Added candidates: ast-grep, Effect (TypeScript), Coding Agent Benchmarking, Linters and LSPs for Coding Agents

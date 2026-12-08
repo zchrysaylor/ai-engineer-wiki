@@ -8,7 +8,7 @@ tags:
   - migrations
 updated: 2026-12-08
 sources:
-  - 2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
+  - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
 ---
 
 # Agent Skills
@@ -43,4 +43,4 @@ Across a 212-run benchmark evaluating Effect migrations on real-world and synthe
 - **Insufficient on their own for 100% completion**: In real-world repository benchmarks, skills alone completed only 5 of 8 runs (averaging 4.0 shortcuts per run), because agents frequently stopped early without a programmatic forcing function like CI-enforced AST rules.[^1]
 - **Higher token consumption**: Skill runs consumed 2.6x the token volume of baseline runs (46.6M median tokens vs. 17.9M baseline; 40.8M for Skills + Rules).[^1]
 
-[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2024-11-10 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
+[^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
