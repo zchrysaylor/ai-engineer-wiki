@@ -13,3 +13,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Created [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md)
 - Created [Agent Skills](wiki/agent-skills.md)
 - Added candidates: ast-grep, Effect (TypeScript), Coding Agent Benchmarking, Linters and LSPs for Coding Agents
+
+## 2026-12-08T00:23:10.394Z — integrate-AnUH-wLTizU
+
+- Integrated [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md)
+- Created [Agent Harness Design](wiki/agent-harness-design.md)
+- Promoted candidate to [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
+- Added candidates: Agentic Post-Training (RL), Code Mode Execution & MCP, Gemini Decisions API
