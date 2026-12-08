@@ -35,3 +35,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Collapsed footnotes in [wiki/agent-trust-and-security.md](wiki/agent-trust-and-security.md) (26 → 1)
 - Collapsed footnotes in [wiki/agentic-codebase-migrations.md](wiki/agentic-codebase-migrations.md) (24 → 1)
 - Collapsed footnotes in [wiki/coding-agent-benchmarking.md](wiki/coding-agent-benchmarking.md) (13 → 2)
+
+## 2026-12-08T15:00:56.099Z — integrate-1KedACPCONk
+
+- Integrated [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md)
+- Created [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Added candidates: Agent Memory Management, Agentic Security Incident Response, Databricks Lakebase & Neon

@@ -11,6 +11,7 @@ tags:
 updated: 2026-12-08
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
+  - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
 ---
 
 # Agent Trust and Security
@@ -83,9 +84,12 @@ When an agent misbehaves or is compromised, compartmentalized "walls"—narrow k
 
 For proactive posture checks, Anthropic provides the `/claude-api managed-agents-secure` Claude Code CLI skill to inspect agents, sessions, environments, and vaults and generate an automated security assessment.[^1]
 
+Beyond containing misbehaving agents, Ankit Mathur of Databricks describes applying isolated, branchable execution environments to **agentic security incident response** (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] When anomalous network egress is detected, an agent forks its conversation, memory, and sandbox state into parallel branches—each with a dedicated workspace copy and controlled network egress—to investigate competing hypotheses such as recent deployment changes versus compromised IAM credentials without risking production.[^2]
+
 ## Tradeoffs & Open Questions
 
-- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration; automated check-then-run (`auto`) plus evidence-driven promotion/demotion seeks a middle ground.[^1]
+- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration.[^1] Avilla (2026-12-06) addresses this tension through automated check-then-run (`auto`), tiered policy ceilings, and evidence-driven promotion/demotion[^1], whereas Mathur (2026-12-08) emphasizes removing human approval bottlenecks and stale PR checks altogether by running agents inside copy-on-write branchable sandboxes and validating changes via post-merge reality simulation.[^2]
 - **Building ahead of capability jumps**: Avilla argues that teams must build trustworthy-by-default infrastructure ahead of more capable models arriving on a 3-to-6-month horizon rather than retrofitting security after incidents such as "Black October."[^1]
 
 [^1]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
+[^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).

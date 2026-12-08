@@ -6,6 +6,7 @@
 - [Agent Skills](wiki/agent-skills.md) — Reusable and disposable context instruction sets that guide AI coding agents through architectural conventions and codebase transformations.
 - [Agent Trust and Security](wiki/agent-trust-and-security.md) — Conceptual foundations and a four-layer engineering architecture (Model, Bound, Watch, Respond) for building trustworthy-by-default AI agent systems.
 - [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md) — Methodologies, failure modes, and empirical benchmarks for executing large-scale codebase migrations with AI coding agents.
+- [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md) — Architectures that decouple compute from storage via copy-on-write branching to let multi-agent workforces safely explore parallel hypotheses across data platforms, conversation state, memory, and sandboxes.
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
 
 ## Source Notes
@@ -13,3 +14,4 @@
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2024-11-10.
+- [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.

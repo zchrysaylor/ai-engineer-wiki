@@ -11,6 +11,7 @@ updated: 2026-12-08
 sources:
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
+  - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
 ---
 
 # Agent Harness Design
@@ -79,6 +80,8 @@ Looking ahead from bash-only agents, Schmid predicts harnesses will evolve towar
 - **Smaller models do not yet unlock bash-only gains**: Models that step sequentially through single commands per turn (such as Gemini 3.5 Flash on refactoring tasks) perform nearly identically with bash-only and structured tools.[^1]
 - **Missing multimodal tools hurt efficiency**: Running pure bash without a media viewer (`view_media`) reduced cache hit rate (72% vs. 89%) and more than doubled per-task cost ($5.33 vs. $2.33) on the 350+ task suite compared to Bash + media.[^1]
 - **Iterative deletion**: Whenever a new model ships, Schmid recommends rebuilding, deleting a harness layer, re-running evaluations, and tracking tokens per solved task alongside accuracy.[^1]
+- **Single-host Unix primitives vs. branchable multi-agent infrastructure**: While Schmid (2026-12-07) replaces bespoke subagent orchestration and memory tools with background bash invocations and plain markdown files on disk[^1], Ankit Mathur of Databricks (2026-12-08) argues that scaling parallel multi-agent workforces over shared production data and team memory requires branchable platform infrastructure—copy-on-write conversation history, isolated memory branches consolidated via offline "dreaming," and smart-synced branchable sandbox filesystems (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^3]
 
 [^1]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
 [^2]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
+[^3]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
