@@ -2,4 +2,7 @@
 
 Topics mentioned in source notes that do not yet have a dedicated page in `wiki/`.
 
-*(None yet)*
+- **ast-grep**: Declarative AST-based search, linting, and rewriting tool used with `severity: error` YAML rules and file-specific `ignores` lists as programmatic burn-down checklists in CI. Mentioned in [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md).
+- **Effect (TypeScript)**: Functional TypeScript library modeling success values, typed errors, and runtime dependencies/layers directly in function signatures. Mentioned in [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md).
+- **Coding Agent Benchmarking**: Empirical evaluation methodologies for AI coding agents using isolated micro-VM runs, real-world vs. synthetic repositories, LLM judges, and behavioral trajectory analysis. Mentioned in [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md).
+- **Linters and LSPs for Coding Agents**: Role of language-specific linters and LSPs in agent workflows, including evidence that they eliminate formatting warnings without increasing migration completion rates and can increase shortcut-taking. Mentioned in [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2024-11-10-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md).
