@@ -58,3 +58,12 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Updated [Agent Skills](wiki/agent-skills.md)
 - Added candidates: Google Antigravity, Git Worktree Isolation for Coding Agents, Chrome DevTools Protocol (CDP) Browser Automation
+
+## 2026-12-09T18:00:48.950Z — integrate-8y9S9nh60zQ
+
+- Integrated [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Updated [Agent Skills](wiki/agent-skills.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Added candidate: Gemini Managed Agents

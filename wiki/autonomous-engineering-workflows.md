@@ -12,6 +12,7 @@ sources:
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
+  - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
 ---
 
 # Autonomous Engineering Workflows
@@ -61,13 +62,15 @@ Rather than building heavy upfront platforms, AFK workflows favor growing lightw
 Autonomous workflows offload long-running or parallel work from the developer's local terminal:[^1]
 
 - **Isolated remote VMs**: Provisioning remote cloud execution environments (in Antigravity, Debian VMs with 8 GB RAM and 20 GB disk per remote project thread) lets agents crawl web APIs, run background tasks, and execute sub-agent swarms without local CPU overhead.[^1]
+- **Serverless managed agent sandboxes**: In Part 2 of the AFK Engineering series, Philipp Schmid (2026-12-09) demonstrates exposing the Antigravity harness through **Gemini Managed Agents** as an API-driven runtime running ephemeral Ubuntu VMs (4 vCPUs, 16 GB RAM, active only during agent loop execution).[^4] Decoupling conversation state (`Interaction.id`) from sandbox state (`interaction.environment_id`) lets multi-turn workflows and sub-agents reuse execution environments, demonstrated through an end-to-end GitHub pull request review agent connecting to a remote GitHub MCP server via an egress-proxied Credentials Vault (see [Agent Trust and Security](./agent-trust-and-security.md)).[^4]
 - **Git worktree isolation**: Using git worktrees lets parallel agents edit separate branches in isolated directories sharing a common monorepo base without file conflicts.[^1]
 
 ## Evolving Practices & Tensions
 
 - **"Software factories" vs. codified taste**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. In contrast, Ivan Leo (2026-12-09) argues that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1]
-- **Per-project cloud VMs vs. durable serverless suspension**: While Vercel's `eve` harness (2026-12-08) emphasizes durable serverless workflows to suspend compute during idle periods and avoid always-on VM costs (see [Agent Harness Design](./agent-harness-design.md))[^3], Leo (2026-12-09) advocates granting agents isolated remote Debian VMs per project thread for long-running background tasks, web crawling, and parallel swarms out-of-band.[^1]
+- **Per-project cloud VMs vs. serverless managed sandboxes**: Vercel's `eve` harness (2026-12-08) emphasizes durable serverless workflows to suspend compute during idle periods and avoid always-on VM costs (see [Agent Harness Design](./agent-harness-design.md))[^3]; Ivan Leo (2026-12-09) advocates granting agents isolated remote Debian VMs per project thread for long-running background tasks, web crawling, and parallel swarms out-of-band[^1]; and Philipp Schmid (2026-12-09) presents ephemeral serverless Ubuntu VMs in Gemini Managed Agents that stay active only during agent loop execution while preserving reusable sandbox state via `interaction.environment_id`.[^4]
 
 [^1]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
 [^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
+[^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
