@@ -1,0 +1,79 @@
+name: Deploy Wiki to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout wiki content
+        uses: actions/checkout@v4
+        with:
+          path: content
+          fetch-depth: 0
+
+      - name: Checkout Quartz v4
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: v4
+          path: quartz
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: quartz/package-lock.json
+
+      - name: Install Quartz dependencies
+        working-directory: quartz
+        run: npm ci
+
+      - name: Apply Sacho Quartz config & styling
+        run: |
+          cp content/.quartz/quartz.config.ts quartz/quartz.config.ts
+          cp content/.quartz/quartz.layout.ts quartz/quartz.layout.ts
+          cp content/.quartz/custom.scss quartz/quartz/styles/custom.scss
+
+      - name: Configure Pages metadata
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        working-directory: quartz
+        env:
+          WIKI_REPO_NAME: ${{ github.event.repository.name }}
+          WIKI_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          WIKI_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: npx quartz build -d ../content -o public
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

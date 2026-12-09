@@ -1,0 +1,478 @@
+@use "./base.scss";
+
+// Sacho Taste Theme
+// Inspired by monochrome terminal manuals: near-black ground, 1px hairlines,
+// 0px radius, zero drop shadows, diagonal hatch rules, mono UI/headings + Inter prose,
+// and blue reserved strictly for links and active focus.
+
+:root {
+  --sacho-surface: #f5f5f5;
+  --sacho-wash: rgba(0, 0, 0, 0.04);
+  --sacho-selected: rgba(0, 0, 0, 0.07);
+  --sacho-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--lightgray) 8px,
+    var(--lightgray) 9px
+  );
+}
+
+:root[saved-theme="dark"] {
+  --sacho-surface: #141414;
+  --sacho-wash: rgba(23, 23, 23, 0.6);
+  --sacho-selected: #171717;
+}
+
+// ── Global square geometry & zero shadows ───────────────────────────
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+// ── Walled hairline layout on desktop ───────────────────────────────
+.page > #quartz-body {
+  @media all and (min-width: 1200px) {
+    .sidebar.left {
+      border-right: 1px solid var(--lightgray);
+      padding-right: 1.5rem;
+    }
+
+    .sidebar.right {
+      border-left: 1px solid var(--lightgray);
+      padding-left: 1.5rem;
+    }
+  }
+}
+
+// ── Site brand & sidebar section headers ────────────────────────────
+.page-title {
+  font-family: var(--headerFont);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+
+  a {
+    color: var(--dark);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+.explorer > button.desktop-explorer h2,
+.toc > button.toc-header h3,
+.backlinks > h3,
+.graph > h3 {
+  font-family: var(--headerFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.explorer > button.desktop-explorer,
+.toc > button.toc-header,
+.backlinks > h3,
+.graph > h3 {
+  width: 100%;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+// ── Explorer, TOC, Backlinks navigation ─────────────────────────────
+.explorer-content,
+ul.toc-content,
+.backlinks > ul.overflow {
+  font-family: var(--headerFont);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.explorer-content {
+  ul li > a {
+    color: var(--gray);
+    opacity: 1;
+    display: block;
+    padding: 0.18rem 0.35rem;
+    margin: 0 -0.35rem;
+    transition:
+      background-color 0.12s ease,
+      color 0.12s ease;
+
+    &:hover {
+      background-color: var(--sacho-wash);
+      color: var(--dark);
+    }
+
+    &.active {
+      background-color: var(--sacho-selected);
+      color: var(--dark);
+      font-weight: 600;
+    }
+  }
+
+  .folder-outer .folder-container {
+    .folder-button,
+    .folder-title {
+      font-family: var(--headerFont);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--darkgray);
+    }
+  }
+}
+
+ul.toc-content.overflow > li > a {
+  color: var(--gray);
+  opacity: 1;
+  transition: color 0.12s ease;
+
+  &:hover,
+  &.in-view {
+    color: var(--dark);
+    opacity: 1;
+  }
+}
+
+.backlinks > ul.overflow > li > a {
+  color: var(--gray);
+  font-weight: 400;
+  display: block;
+  padding: 0.18rem 0.35rem;
+  margin: 0 -0.35rem;
+
+  &:hover {
+    background-color: var(--sacho-wash);
+    color: var(--secondary);
+  }
+}
+
+// ── Breadcrumbs, metadata & tags ────────────────────────────────────
+.breadcrumb-container {
+  font-family: var(--headerFont);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+
+  a {
+    color: var(--gray);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+.content-meta {
+  font-family: var(--headerFont);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--gray);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 0.65rem;
+}
+
+ul.tags {
+  gap: 0.4rem;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--lightgray);
+
+  li > a.internal.tag-link {
+    font-family: var(--headerFont);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--gray);
+    background-color: transparent;
+    border: 1px solid var(--lightgray);
+    padding: 0.15rem 0.45rem;
+    line-height: 1.3;
+    transition:
+      border-color 0.12s ease,
+      color 0.12s ease,
+      background-color 0.12s ease;
+
+    &:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--highlight);
+    }
+  }
+}
+
+// ── Article typography & prose ──────────────────────────────────────
+article {
+  font-family: var(--bodyFont);
+  font-size: 0.98rem;
+  line-height: 1.7;
+
+  > h1:first-child {
+    margin-top: 0.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--headerFont);
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  margin-top: 2.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+h3 {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  margin-top: 1.6rem;
+}
+
+strong {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+// Clean link blue without bulky rounded internal-link pills
+a {
+  font-weight: 500;
+  color: var(--secondary);
+
+  &:hover {
+    color: var(--tertiary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  &.internal {
+    background-color: transparent;
+    padding: 0;
+    line-height: inherit;
+  }
+
+  &.external .external-icon > path {
+    fill: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--secondary);
+    outline-offset: 2px;
+  }
+}
+
+// Diagonal hatch bands for horizontal rules (inspired by effect.solutions)
+hr {
+  height: 18px;
+  border: 0;
+  border-top: 1px solid var(--lightgray);
+  border-bottom: 1px solid var(--lightgray);
+  background-image: var(--sacho-hatch);
+  margin: 2rem 0;
+}
+
+// ── Blockquotes, code blocks & tables ───────────────────────────────
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 2px solid var(--secondary);
+  background-color: var(--sacho-wash);
+  color: var(--darkgray);
+}
+
+pre {
+  background-color: var(--sacho-surface) !important;
+  border: 1px solid var(--lightgray);
+  box-shadow: none;
+  padding: 0.25rem 0.6rem;
+}
+
+code {
+  font-family: var(--codeFont);
+  font-size: 0.86em;
+  background-color: var(--sacho-surface);
+  border: 1px solid var(--lightgray);
+  padding: 0.08rem 0.3rem;
+}
+
+pre > code {
+  border: 0;
+  background: none;
+  padding: 0.5rem 0;
+}
+
+.table-container {
+  margin: 1.25rem 0;
+  border: 1px solid var(--lightgray);
+
+  > table {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th {
+      font-family: var(--headerFont);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      background-color: var(--sacho-surface);
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    td {
+      padding: 0.5rem 0.85rem;
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background-color: var(--sacho-wash);
+    }
+  }
+}
+
+// ── Footnotes (heavily used by Sacho citations) ─────────────────────
+.footnotes {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lightgray);
+  position: relative;
+  font-size: 0.86rem;
+
+  &::before {
+    content: "";
+    display: block;
+    height: 14px;
+    margin: -1.5rem 0 1.25rem 0;
+    border-bottom: 1px solid var(--lightgray);
+    background-image: var(--sacho-hatch);
+  }
+
+  ol {
+    padding-left: 1.4rem;
+    color: var(--gray);
+
+    li,
+    p {
+      color: var(--gray);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+  }
+}
+
+sup > a[data-footnote-ref] {
+  font-family: var(--headerFont);
+  font-size: 0.75em;
+  padding: 0 0.12rem;
+}
+
+// ── Search, popovers & graph ────────────────────────────────────────
+.search {
+  & > .search-button {
+    font-family: var(--headerFont);
+    font-size: 0.78rem;
+    background-color: transparent;
+    border: 1px solid var(--lightgray);
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease;
+
+    &:hover {
+      background-color: var(--sacho-wash);
+      border-color: var(--gray);
+    }
+  }
+
+  & > .search-container {
+    background-color: rgba(0, 0, 0, 0.65);
+
+    & > .search-space > * {
+      background: var(--sacho-surface);
+      border: 1px solid var(--lightgray);
+      box-shadow: none;
+    }
+
+    & > .search-space > input {
+      font-family: var(--headerFont);
+      font-size: 0.95rem;
+      background: var(--light);
+
+      &:focus {
+        border-color: var(--secondary);
+      }
+    }
+  }
+}
+
+.popover > .popover-inner {
+  background-color: var(--sacho-surface);
+  border: 1px solid var(--lightgray);
+  box-shadow: none;
+  padding: 0.75rem 1rem 1rem 1rem;
+}
+
+.graph > .graph-outer {
+  background-color: var(--sacho-surface);
+  border: 1px solid var(--lightgray);
+}
+
+// ── Footer ──────────────────────────────────────────────────────────
+footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--lightgray);
+  font-family: var(--headerFont);
+  font-size: 0.75rem;
+  color: var(--gray);
+  opacity: 1;
+
+  p,
+  a {
+    color: var(--gray);
+  }
+
+  a:hover {
+    color: var(--secondary);
+  }
+}
