@@ -27,7 +27,7 @@ const config: QuartzConfig = {
     analytics: null,
     locale: "en-US",
     baseUrl: baseUrl || "localhost",
-    ignorePatterns: [".git", ".github", ".quartz", "private", "templates", ".obsidian"],
+    ignorePatterns: [".git", ".github", ".quartz", "README.md", "private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
