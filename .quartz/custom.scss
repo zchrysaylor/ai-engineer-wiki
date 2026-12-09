@@ -1,14 +1,23 @@
 @use "./base.scss";
 
-// Sacho Taste Theme
-// Inspired by monochrome terminal manuals: near-black ground, 1px hairlines,
-// 0px radius, zero drop shadows, diagonal hatch rules, mono UI/headings + Inter prose,
-// and blue reserved strictly for links and active focus.
+// Sacho Petrol Lagoon Theme
+// Palette from Rex / rexbones.nvim Petrol Lagoon (#0c1618 ground, #c2d8d8 ink,
+// #3fc4b7 lagoon teal, #5b9fc4 water, #6cc48e leaf, #d1b366 wood, #e0736e rose,
+// #9d8ccc blossom) paired with hairline terminal-manual geometry (0px radius,
+// zero drop shadows, diagonal hatch rules, Geist Mono UI/headings + Inter prose).
 
 :root {
-  --sacho-surface: #f5f5f5;
-  --sacho-wash: rgba(0, 0, 0, 0.04);
-  --sacho-selected: rgba(0, 0, 0, 0.07);
+  --petrol-rose: #c7534e;
+  --petrol-leaf: #2e8b57;
+  --petrol-wood: #9e7f2b;
+  --petrol-water: #2b6e91;
+  --petrol-blossom: #6e5da3;
+  --petrol-sky: #0f8b81;
+
+  --sacho-surface: #eaf2f2;
+  --sacho-wash: rgba(15, 139, 129, 0.06);
+  --sacho-selected: rgba(15, 139, 129, 0.13);
+  --sacho-backdrop: rgba(12, 22, 24, 0.35);
   --sacho-hatch: repeating-linear-gradient(
     -45deg,
     transparent,
@@ -19,9 +28,17 @@
 }
 
 :root[saved-theme="dark"] {
-  --sacho-surface: #141414;
-  --sacho-wash: rgba(23, 23, 23, 0.6);
-  --sacho-selected: #171717;
+  --petrol-rose: #e0736e;
+  --petrol-leaf: #6cc48e;
+  --petrol-wood: #d1b366;
+  --petrol-water: #5b9fc4;
+  --petrol-blossom: #9d8ccc;
+  --petrol-sky: #3fc4b7;
+
+  --sacho-surface: #111f22;
+  --sacho-wash: rgba(22, 43, 47, 0.72);
+  --sacho-selected: #143236;
+  --sacho-backdrop: rgba(6, 12, 14, 0.72);
 }
 
 // ── Global square geometry & zero shadows ───────────────────────────
@@ -113,7 +130,9 @@ ul.toc-content,
 
     &.active {
       background-color: var(--sacho-selected);
-      color: var(--dark);
+      color: var(--secondary);
+      border-left: 2px solid var(--secondary);
+      padding-left: calc(0.35rem - 2px);
       font-weight: 600;
     }
   }
@@ -136,9 +155,13 @@ ul.toc-content.overflow > li > a {
   opacity: 1;
   transition: color 0.12s ease;
 
-  &:hover,
-  &.in-view {
+  &:hover {
     color: var(--dark);
+    opacity: 1;
+  }
+
+  &.in-view {
+    color: var(--secondary);
     opacity: 1;
   }
 }
@@ -404,7 +427,55 @@ pre > code {
 sup > a[data-footnote-ref] {
   font-family: var(--headerFont);
   font-size: 0.75em;
+  color: var(--petrol-water);
   padding: 0 0.12rem;
+
+  &:hover {
+    color: var(--secondary);
+  }
+}
+
+// ── Callouts mapped to Petrol Lagoon accents ────────────────────────
+.callout {
+  border: 1px solid var(--lightgray);
+  border-left: 2px solid var(--color);
+  background-color: var(--sacho-surface);
+
+  &[data-callout="note"],
+  &[data-callout="info"] {
+    --color: var(--petrol-water);
+    --border: var(--lightgray);
+    --bg: var(--sacho-surface);
+  }
+
+  &[data-callout="tip"],
+  &[data-callout="success"] {
+    --color: var(--petrol-leaf);
+    --border: var(--lightgray);
+    --bg: var(--sacho-surface);
+  }
+
+  &[data-callout="warning"],
+  &[data-callout="question"] {
+    --color: var(--petrol-wood);
+    --border: var(--lightgray);
+    --bg: var(--sacho-surface);
+  }
+
+  &[data-callout="danger"],
+  &[data-callout="failure"],
+  &[data-callout="bug"] {
+    --color: var(--petrol-rose);
+    --border: var(--lightgray);
+    --bg: var(--sacho-surface);
+  }
+
+  &[data-callout="example"],
+  &[data-callout="abstract"] {
+    --color: var(--petrol-blossom);
+    --border: var(--lightgray);
+    --bg: var(--sacho-surface);
+  }
 }
 
 // ── Search, popovers & graph ────────────────────────────────────────
@@ -425,7 +496,7 @@ sup > a[data-footnote-ref] {
   }
 
   & > .search-container {
-    background-color: rgba(0, 0, 0, 0.65);
+    background-color: var(--sacho-backdrop);
 
     & > .search-space > * {
       background: var(--sacho-surface);
@@ -437,9 +508,20 @@ sup > a[data-footnote-ref] {
       font-family: var(--headerFont);
       font-size: 0.95rem;
       background: var(--light);
+      caret-color: var(--secondary);
 
       &:focus {
         border-color: var(--secondary);
+      }
+    }
+
+    .result-card {
+      border-bottom: 1px solid var(--lightgray);
+
+      &:hover,
+      &:focus,
+      &.focus {
+        background-color: var(--sacho-selected);
       }
     }
   }

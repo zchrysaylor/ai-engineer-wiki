@@ -14,8 +14,9 @@ const baseUrl = (process.env.WIKI_BASE_URL || "").replace(/^https?:\/\//, "").re
 /**
  * Sacho Wiki — Quartz 4 Configuration
  *
- * Visual direction inspired by monochrome terminal manuals (pure/near-black ground,
- * 1px hairlines, 0px radius, monospace voice + readable sans prose, restrained blue links).
+ * Palette: Petrol Lagoon (from Rex / rexbones.nvim) — deep petrol ground (#0c1618),
+ * cool ice-teal foreground (#c2d8d8), lagoon teal accent (#3fc4b7), paired with
+ * hairline terminal-manual typography (Geist Mono + Inter).
  */
 const config: QuartzConfig = {
   configuration: {
@@ -38,26 +39,26 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: "#fbfbfb",
-          lightgray: "#e0e0e0",
-          gray: "#6b6b6b",
-          darkgray: "#262626",
-          dark: "#0a0a0a",
-          secondary: "#3b5cf6",
-          tertiary: "#1d4ed8",
-          highlight: "rgba(59, 92, 246, 0.08)",
-          textHighlight: "rgba(59, 92, 246, 0.22)",
+          light: "#f4f8f8",
+          lightgray: "#d3e2e3",
+          gray: "#557174",
+          darkgray: "#1f3336",
+          dark: "#0c1618",
+          secondary: "#0f8b81",
+          tertiary: "#2b6e91",
+          highlight: "rgba(15, 139, 129, 0.10)",
+          textHighlight: "rgba(209, 179, 102, 0.35)",
         },
         darkMode: {
-          light: "#0a0a0a",
-          lightgray: "#262626",
-          gray: "#737373",
-          darkgray: "#d4d4d4",
-          dark: "#f5f5f5",
-          secondary: "#54a2ff",
-          tertiary: "#90c5ff",
-          highlight: "rgba(84, 162, 255, 0.10)",
-          textHighlight: "rgba(84, 162, 255, 0.28)",
+          light: "#0c1618",
+          lightgray: "#1e3135",
+          gray: "#6d8a8d",
+          darkgray: "#c2d8d8",
+          dark: "#e3f0f0",
+          secondary: "#3fc4b7",
+          tertiary: "#72e3d7",
+          highlight: "rgba(63, 196, 183, 0.12)",
+          textHighlight: "rgba(209, 179, 102, 0.28)",
         },
       },
     },
@@ -70,8 +71,8 @@ const config: QuartzConfig = {
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
-          dark: "one-dark-pro",
+          light: "vitesse-light",
+          dark: "vitesse-dark",
         },
         keepBackground: false,
       }),
