@@ -8,12 +8,13 @@ tags:
   - token-efficiency
   - mcp
   - enterprise-agents
-updated: 2026-12-08
+updated: 2026-12-09
 sources:
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
+  - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
 ---
 
 # Agent Harness Design
@@ -99,14 +100,28 @@ Moving from local prototypes to multi-user enterprise deployments requires the h
 - **Host/sandbox isolation**: Keeping the agent loop, harness logic, and API credentials in the host process while running untrusted shell commands and model-generated scripts inside an isolated `Vercel Sandbox` without secret access.[^4]
 - **Regression evaluations and self-modification**: Providing an evaluation suite (`eve eval`) with assertions and LLM-as-a-judge checks to catch prompt regressions or context bloat when adding tools and skills, alongside a self-modifying CLI (`eve dev`) that lets developers instruct an agent in natural language to add tools, switch models, attach channels, and deploy.[^4]
 
+## Co-Trained Local and Remote Harnesses: Google Antigravity
+
+Another architectural direction is co-training the model and execution harness together across local and cloud environments.[^5] **Google Antigravity** is Google DeepMind's agentic application and execution harness built specifically for Gemini models, reusing the same core environment used during model co-training for higher performance.[^5]
+
+Antigravity is organized around four core components:[^5]
+
+- **Desktop App**: A thread and plan inbox supporting a "Plan First, Then Build" workflow, where agents generate interactive HTML/Markdown artifacts and design variations for human review before implementation.[^5]
+- **Headless CLI (`agi`)**: Runs agents across git worktrees and SSH for parallel branch isolation within a shared monorepo.[^5]
+- **IDE Extensions**: VS Code integration for surgical human edits alongside autonomous threads.[^5]
+- **Shared Disk State (`.gemini/brain/`)**: Structured markdown state persisted on disk to combat context fragmentation across tools and provide shared workspace context for parallel sub-agent swarms.[^5]
+
+Beyond local files, Antigravity provisions isolated remote cloud execution environments (Debian VMs with 8 GB RAM and 20 GB disk per remote project thread) for out-of-band background execution, scheduled automations, and web crawling.[^5] It supports third-party plugins (Google Docs, Slides, Gmail, Figma), MCP servers, custom [agent skills](./agent-skills.md), fast deterministic local git hooks (`<50ms` `pre-push` checks), and lightweight custom CLIs grown organically from recurring workflow friction (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^5]
+
 ## Tradeoffs & Practical Guidelines
 
 - **Smaller models do not yet unlock bash-only gains**: Models that step sequentially through single commands per turn (such as Gemini 3.5 Flash on refactoring tasks) perform nearly identically with bash-only and structured tools.[^1]
 - **Missing multimodal tools hurt efficiency**: Running pure bash without a media viewer (`view_media`) reduced cache hit rate (72% vs. 89%) and more than doubled per-task cost ($5.33 vs. $2.33) on the 350+ task suite compared to Bash + media.[^1]
 - **Iterative deletion**: Whenever a new model ships, Schmid recommends rebuilding, deleting a harness layer, re-running evaluations, and tracking tokens per solved task alongside accuracy.[^1]
-- **Minimal local coding harnesses vs. enterprise and multi-agent infrastructure**: Schmid (2026-12-07) advocates deleting scaffolding down to a single bash tool, plain markdown files on disk, and background bash subagents for coding tasks.[^1] By contrast, more recent enterprise talks highlight infrastructure layers that models do not absorb: Ankit Mathur of Databricks (2026-12-08) argues that parallel multi-agent workforces over shared production data and team memory require branchable copy-on-write infrastructure (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md))[^3], while Owen Kephart of Vercel (2026-12-08) shows that multi-user enterprise agents embedded in Slack and Teams require harness layers for channel presentation, per-user identity, durable serverless suspension, interactive approvals, and regression evals.[^4]
+- **Minimal local coding harnesses vs. enterprise, branchable, and co-trained remote harnesses**: Schmid (2026-12-07) advocates deleting scaffolding down to a single bash tool, plain markdown files on disk, and background bash subagents for coding tasks.[^1] Subsequent talks highlight infrastructure and workflow layers that models do not simply absorb: Ankit Mathur of Databricks (2026-12-08) argues that parallel multi-agent workforces over shared production data and team memory require branchable copy-on-write infrastructure (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md))[^3]; Owen Kephart of Vercel (2026-12-08) shows that multi-user enterprise agents embedded in Slack and Teams require channel presentation, per-user identity, durable serverless suspension, interactive approvals, and regression evals[^4]; and Ivan Leo of Google DeepMind (2026-12-09) combines shared markdown disk state and lightweight organic CLIs with a co-trained multi-surface harness (desktop, `agi` CLI, VS Code, git worktrees, and isolated remote Debian VMs) plus fast deterministic verification hooks.[^5]
 
 [^1]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
 [^2]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
 [^3]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
 [^4]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
+[^5]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).

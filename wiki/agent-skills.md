@@ -6,9 +6,10 @@ tags:
   - skills
   - prompting
   - migrations
-updated: 2026-12-08
+updated: 2026-12-09
 sources:
   - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
+  - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
 ---
 
 # Agent Skills
@@ -38,9 +39,19 @@ Across a 212-run benchmark evaluating Effect migrations on real-world and synthe
 - **Architectural discipline**: When encountering unmigrated shared dependencies, skill-guided agents stopped and reported the architectural gap rather than hallucinating or duplicating foundational code in leaf modules.[^1]
 - **Explanatory documentation**: Skill-prompted agents wrote explanatory comments on 75% to 78% of fallback handlers (versus 0% for baseline), documenting edge cases and retries instead of silently ignoring errors.[^1]
 
+## Interactive Elicitation Skills and Taste Codification
+
+Beyond static procedural guides, custom agent skills can be designed to actively pull implicit context out of human developers.[^2] In Google Antigravity, Ivan Leo uses a **"Grill Me" skill**—a custom prompt where the agent interviews the developer to surface unwritten edge cases, priorities, and implicit engineering rules before or during implementation (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^2]
+
+Both migration workflows and general AFK engineering emphasize active lifecycle management for skills and rules rather than letting instructions accumulate indefinitely:[^1][^2]
+
+- **Encode repeated friction**: Under Leo's "Twice Is a Pattern" rule (`Hit Friction → Notice Twice → Encode into Rule/Tool → Delete Stale Rules`), any instruction or code review comment repeated twice to an agent is codified into a persistent rule, linter, or hook.[^2]
+- **Prune stale instructions**: Just as Poehnelt deletes throwaway migration skills once static analysis ignore lists reach zero[^1], Leo audits agent retrospectives weekly to delete stale rules and keep instruction sets tight.[^2]
+
 ## Tradeoffs & Limitations
 
 - **Insufficient on their own for 100% completion**: In real-world repository benchmarks, skills alone completed only 5 of 8 runs (averaging 4.0 shortcuts per run), because agents frequently stopped early without a programmatic forcing function like CI-enforced AST rules.[^1]
 - **Higher token consumption**: Skill runs consumed 2.6x the token volume of baseline runs (46.6M median tokens vs. 17.9M baseline; 40.8M for Skills + Rules).[^1]
 
 [^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
+[^2]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).

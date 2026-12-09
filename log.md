@@ -50,3 +50,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidates: eve (Vercel), Durable Serverless Agent Workflows, Human-in-the-Loop Agent Approvals
+
+## 2026-12-09T15:00:47.576Z — integrate-GURwzKssTnk
+
+- Integrated [AFK Engineering (Part 1): From Terminal to Remote Agents](sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md)
+- Created [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Agent Skills](wiki/agent-skills.md)
+- Added candidates: Google Antigravity, Git Worktree Isolation for Coding Agents, Chrome DevTools Protocol (CDP) Browser Automation
