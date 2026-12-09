@@ -13,6 +13,7 @@ sources:
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
+  - 2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md
 ---
 
 # Autonomous Engineering Workflows
@@ -38,6 +39,7 @@ Context fragmentation across Slack, Notion, Google Docs, and pull requests degra
 
 - **Shared disk state**: Persisting structured markdown context on disk (such as `.gemini/brain/` in Antigravity) gives agents and sub-agent swarms a durable, shared source of truth.[^1]
 - **Voice-dump context capture**: End-of-day audio voice-dumps transcribed directly into agent threads accumulate longitudinal context, enabling agents to synthesize months of daily work (for example, turning six months of daily logs into performance review reports).[^1]
+- **Voice-driven remote agent control**: Extending AFK workflows beyond text interfaces, Part 3 of the series demonstrates granting managed agents Gemini API credentials and [agent skills](./agent-skills.md) to ingest WhatsApp or Telegram voice notes, resolve spoken mid-sentence corrections via Smart Transcription, trigger downstream workflows, and synthesize spoken voice-note responses inside Antigravity IDE using custom Voice IDs (see [Voice and Audio Agents](./voice-and-audio-agents.md)).[^5]
 - **Interactive taste elicitation ("Grill Me")**: Rather than expecting developers to write exhaustive specifications up front, a custom "Grill Me" [agent skill](./agent-skills.md) instructs the agent to actively interview the developer to surface unwritten edge cases, priorities, and implicit engineering rules.[^1]
 - **Mining historical artifacts for style**: Agents can extract explicit taste rules from prior human output—for example, analyzing 8,736 historical chat messages to codify personal writing preferences (short sentences, lowercase preferences, and zero em-dashes).[^1]
 
@@ -74,3 +76,4 @@ Autonomous workflows offload long-running or parallel work from the developer's 
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
 [^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
 [^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
+[^5]: [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](../sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Developer Experience, Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/G1vNAkHrKIQ)).

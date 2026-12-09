@@ -67,3 +67,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Skills](wiki/agent-skills.md)
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Added candidate: Gemini Managed Agents
+
+## 2026-12-09T21:00:42.997Z — integrate-G1vNAkHrKIQ
+
+- Integrated [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md)
+- Created [Voice and Audio Agents](wiki/voice-and-audio-agents.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Added candidates: Gemini Audio Suite & Live API, Lyria 3.5 (Generative Music)
