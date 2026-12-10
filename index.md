@@ -6,6 +6,7 @@
 - [Agent Skills](wiki/agent-skills.md) — Reusable and disposable context instruction sets that guide AI coding agents through architectural conventions and codebase transformations.
 - [Agent Trust and Security](wiki/agent-trust-and-security.md) — Conceptual foundations and a four-layer engineering architecture (Model, Bound, Watch, Respond) for building trustworthy-by-default AI agent systems.
 - [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md) — Methodologies, failure modes, and empirical benchmarks for executing large-scale codebase migrations with AI coding agents.
+- [Agentic Web Search](wiki/agentic-web-search.md) — Why AI agents outgrow parametric memory and traditional keyword search, and how semantic vector search engines, unified proprietary datasets, and dense highlight extraction improve retrieval accuracy while cutting token costs.
 - [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md) — Operational practices for "AFK" (Away From Keyboard) software engineering with autonomous coding agents, including codifying taste, verification harnesses, rule-pruning loops, organic CLI tooling, and remote execution.
 - [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md) — Architectures that decouple compute from storage via copy-on-write branching to let multi-agent workforces safely explore parallel hypotheses across data platforms, conversation state, memory, and sandboxes.
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
@@ -23,3 +24,4 @@
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.
+- [What Your AI Doesn't Know: The Latest Trends in Agent Searches](sources/2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-sea-4p4t9f.md) — Jeffrey Pinner (CTO, Exa), AI Engineer, 2026-12-10.

@@ -82,3 +82,9 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidate: Gitar (Sonar)
+
+## 2026-12-10T21:00:44.257Z — integrate-4P4T9fvAsmA
+
+- Integrated [What Your AI Doesn't Know: The Latest Trends in Agent Searches](sources/2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-sea-4p4t9f.md)
+- Created [Agentic Web Search](wiki/agentic-web-search.md)
+- Added candidates: ATLAS Benchmark, Exa & Exa Connect
