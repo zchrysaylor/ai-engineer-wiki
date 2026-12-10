@@ -7,13 +7,14 @@ tags:
   - verification
   - context-management
   - developer-tooling
-updated: 2026-12-09
+updated: 2026-12-10
 sources:
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
   - 2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md
+  - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
 ---
 
 # Autonomous Engineering Workflows
@@ -69,7 +70,7 @@ Autonomous workflows offload long-running or parallel work from the developer's 
 
 ## Evolving Practices & Tensions
 
-- **"Software factories" vs. codified taste**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. In contrast, Ivan Leo (2026-12-09) argues that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1]
+- **"Software factories" vs. codified taste**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. Ivan Leo (2026-12-09) pushed back, arguing that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1] More recently, Andrew Finch of Sonar (2026-12-10) reframed the [Software Factories](./software-factories.md) model around four defense-in-depth verification loops and a "dim, not dark" human oversight posture—including a Knowledge Loop that similarly feeds curated standards and past review learnings back into coding agents to cut PR review iterations from three laps to one.[^6]
 - **Per-project cloud VMs vs. serverless managed sandboxes**: Vercel's `eve` harness (2026-12-08) emphasizes durable serverless workflows to suspend compute during idle periods and avoid always-on VM costs (see [Agent Harness Design](./agent-harness-design.md))[^3]; Ivan Leo (2026-12-09) advocates granting agents isolated remote Debian VMs per project thread for long-running background tasks, web crawling, and parallel swarms out-of-band[^1]; and Philipp Schmid (2026-12-09) presents ephemeral serverless Ubuntu VMs in Gemini Managed Agents that stay active only during agent loop execution while preserving reusable sandbox state via `interaction.environment_id`.[^4]
 
 [^1]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).
@@ -77,3 +78,4 @@ Autonomous workflows offload long-running or parallel work from the developer's 
 [^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
 [^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
 [^5]: [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](../sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Developer Experience, Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/G1vNAkHrKIQ)).
+[^6]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).

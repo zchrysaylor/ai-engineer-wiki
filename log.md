@@ -74,3 +74,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Created [Voice and Audio Agents](wiki/voice-and-audio-agents.md)
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Added candidates: Gemini Audio Suite & Live API, Lyria 3.5 (Generative Music)
+
+## 2026-12-10T15:00:40.964Z — integrate-c3Zw3I_aowU
+
+- Integrated [Building a Safe Software Factory](sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md)
+- Created [Software Factories](wiki/software-factories.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidate: Gitar (Sonar)

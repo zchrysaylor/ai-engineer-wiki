@@ -8,12 +8,13 @@ tags:
   - least-privilege
   - observability
   - mcp
-updated: 2026-12-09
+updated: 2026-12-10
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
+  - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
 ---
 
 # Agent Trust and Security
@@ -91,10 +92,11 @@ Beyond containing misbehaving agents, Ankit Mathur of Databricks describes apply
 
 ## Tradeoffs & Open Questions
 
-- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration.[^1] Avilla (2026-12-06) addresses this tension through automated check-then-run (`auto`), tiered policy ceilings, and evidence-driven promotion/demotion[^1]; Mathur (2026-12-08) emphasizes removing human approval bottlenecks and stale PR checks altogether by running agents inside copy-on-write branchable sandboxes and validating changes via post-merge reality simulation[^2]; and Kephart (2026-12-08) applies targeted tool-level human-in-the-loop approvals via interactive chat cards backed by durable serverless suspension so waiting for human sign-off frees compute rather than idling always-on VMs.[^3]
+- **Approval fatigue vs. autonomy**: Requiring manual approval (`always_ask`) for every action fails to scale with agent output volume, yet granting unrestricted permissions (`always_allow`) invites overreach and exfiltration.[^1] Avilla (2026-12-06) addresses this tension through automated check-then-run (`auto`), tiered policy ceilings, and evidence-driven promotion/demotion[^1]; Mathur (2026-12-08) emphasizes removing human approval bottlenecks and stale PR checks altogether by running agents inside copy-on-write branchable sandboxes and validating changes via post-merge reality simulation[^2]; Kephart (2026-12-08) applies targeted tool-level human-in-the-loop approvals via interactive chat cards backed by durable serverless suspension so waiting for human sign-off frees compute rather than idling always-on VMs[^3]; and Andrew Finch of Sonar (2026-12-10) gates pull-request merges on structured evidence (findings, quality gates, vulnerabilities, and blast-radius risk bands) so verified low-risk changes can auto-approve and auto-merge while humans audit high-risk code in a "dim, not dark" factory (see [Software Factories](./software-factories.md)).[^5]
 - **Building ahead of capability jumps**: Avilla argues that teams must build trustworthy-by-default infrastructure ahead of more capable models arriving on a 3-to-6-month horizon rather than retrofitting security after incidents such as "Black October."[^1]
 
 [^1]: [Machine Trust: Trustworthy by Design](../sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), 2026-12-06 ([YouTube](https://youtu.be/_uyN-ie7L9g)).
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
 [^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
 [^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
+[^5]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).

@@ -9,6 +9,7 @@
 - [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md) — Operational practices for "AFK" (Away From Keyboard) software engineering with autonomous coding agents, including codifying taste, verification harnesses, rule-pruning loops, organic CLI tooling, and remote execution.
 - [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md) — Architectures that decouple compute from storage via copy-on-write branching to let multi-agent workforces safely explore parallel hypotheses across data platforms, conversation state, memory, and sandboxes.
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
+- [Software Factories](wiki/software-factories.md) — Architectural models and defense-in-depth verification loops for AI-automated software development lifecycles, balancing high-velocity agent code generation with structured merge evidence and human oversight.
 - [Voice and Audio Agents](wiki/voice-and-audio-agents.md) — Architectures, capabilities, and tradeoffs for voice-driven AI agents, covering intent-resolving speech transcription, prompt-based voice synthesis, native real-time multimodal WebSocket APIs, and cascaded vs. end-to-end audio pipelines.
 
 ## Source Notes
@@ -17,6 +18,7 @@
 - [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), AI Engineer, 2026-12-09.
 - [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Google DeepMind), AI Engineer, 2026-12-09.
 - [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), AI Engineer, 2026-12-08.
+- [Building a Safe Software Factory](sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Sonar), AI Engineer, 2026-12-10.
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
