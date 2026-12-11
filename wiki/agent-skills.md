@@ -6,11 +6,12 @@ tags:
   - skills
   - prompting
   - migrations
-updated: 2026-12-09
+updated: 2026-12-11
 sources:
   - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
+  - 2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md
 ---
 
 # Agent Skills
@@ -40,13 +41,15 @@ Across a 212-run benchmark evaluating Effect migrations on real-world and synthe
 - **Architectural discipline**: When encountering unmigrated shared dependencies, skill-guided agents stopped and reported the architectural gap rather than hallucinating or duplicating foundational code in leaf modules.[^1]
 - **Explanatory documentation**: Skill-prompted agents wrote explanatory comments on 75% to 78% of fallback handlers (versus 0% for baseline), documenting edge cases and retries instead of silently ignoring errors.[^1]
 
-## Interactive Elicitation Skills and Taste Codification
+## Interactive Elicitation Skills, Cognitive Ergonomics, and Workflow Templates
 
-Beyond static procedural guides, custom agent skills can be designed to actively pull implicit context out of human developers.[^2] In Google Antigravity, Ivan Leo uses a **"Grill Me" skill**—a custom prompt where the agent interviews the developer to surface unwritten edge cases, priorities, and implicit engineering rules before or during implementation (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^2]
+Beyond static procedural guides, custom agent skills can be designed to actively pull implicit context out of human developers.[^2] In Google Antigravity, Ivan Leo (2026-12-09) uses a **"Grill Me" skill**—a custom prompt where the agent interviews the developer to surface unwritten edge cases, priorities, and implicit engineering rules before or during implementation (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^2]
 
-Both migration workflows and general AFK engineering emphasize active lifecycle management for skills and rules rather than letting instructions accumulate indefinitely:[^1][^2]
+However, evaluating Matt Pocock's `grill-me` skill, Lucas Meijer (2026-12-11) observes that reading large markdown walls of multiple-choice questions induces reading and decision fatigue over time.[^4] To improve **cognitive ergonomics**, Meijer created **`lplan`** (`github.com/lucasmeijer/lucas-skills`), which formats agent recommendations into top-level decision statements with expandable fold-out details for rationale and alternatives, paired with a shorthand response protocol (e.g., typing `3b` approves items 1–2, selects alternative 3b, and tells the agent items 4+ were unread).[^4] Meijer also relies on compact static workflow prompt templates—such as `/simplify` (post-implementation refactoring to reuse shared code, delete dead code, and clean up shortcuts) and `/land` (commit, push, rebase when necessary, and delete the workspace).[^4]
 
-- **Encode repeated friction**: Under Leo's "Twice Is a Pattern" rule (`Hit Friction → Notice Twice → Encode into Rule/Tool → Delete Stale Rules`), any instruction or code review comment repeated twice to an agent is codified into a persistent rule, linter, or hook.[^2]
+Both migration workflows and general AFK engineering emphasize active lifecycle management for skills and rules rather than letting instructions accumulate indefinitely:[^1][^2][^4]
+
+- **Encode repeated friction**: Under Leo's "Twice Is a Pattern" rule (`Hit Friction → Notice Twice → Encode into Rule/Tool → Delete Stale Rules`), any instruction or code review comment repeated twice to an agent is codified into a persistent rule, linter, or hook.[^2] Similarly, Meijer (2026-12-11) recommends creating an automation skill or template after repeating a manual task 2–3 times.[^4]
 - **Prune stale instructions**: Just as Poehnelt deletes throwaway migration skills once static analysis ignore lists reach zero[^1], Leo audits agent retrospectives weekly to delete stale rules and keep instruction sets tight.[^2]
 
 ## Layered Knowledge and Progressive Disclosure
@@ -65,3 +68,4 @@ In **Gemini Managed Agents**, Philipp Schmid (2026-12-09) organizes agent instru
 [^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
 [^2]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).
 [^3]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
+[^4]: [Forget AGI. You're Surrounded by Low-Hanging Fruit](../sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, 2026-12-11 ([YouTube](https://youtu.be/-ZQHi-OiED0)).

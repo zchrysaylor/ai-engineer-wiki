@@ -95,3 +95,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Software Factories](wiki/software-factories.md)
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Added candidate: Kiro & Kiro Crew
+
+## 2026-12-11T21:00:47.017Z — integrate--ZQHi-OiED0
+
+- Integrated [Forget AGI. You're Surrounded by Low-Hanging Fruit](sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Skills](wiki/agent-skills.md)
+- Added candidates: lplan, ios-serve-sim, AgentsInTheCloud
