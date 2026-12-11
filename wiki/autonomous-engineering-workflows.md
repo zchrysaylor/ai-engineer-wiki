@@ -7,7 +7,7 @@ tags:
   - verification
   - context-management
   - developer-tooling
-updated: 2026-12-10
+updated: 2026-12-11
 sources:
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -15,6 +15,7 @@ sources:
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
   - 2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
+  - 2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md
 ---
 
 # Autonomous Engineering Workflows
@@ -49,7 +50,7 @@ Context fragmentation across Slack, Notion, Google Docs, and pull requests degra
 To prevent repeating manual guidance across sessions, Leo recommends a four-stage learning loop: **Hit Friction → Notice Twice → Encode into Rule/Tool → Delete Stale Rules**.[^1]
 
 - **Twice Is a Pattern**: Whenever a developer has to repeat an instruction or code review comment twice to an agent, it should immediately be encoded into a persistent rule, linter, verification script, or hook.[^1]
-- **Weekly retrospective pruning**: Rules accumulate and go stale as models and codebases evolve; auditing agent retrospectives weekly to delete obsolete rules prevents instruction bloat.[^1]
+- **Weekly retrospective pruning**: Rules accumulate and go stale as models and codebases evolve; auditing agent retrospectives weekly to delete obsolete rules prevents instruction bloat.[^1] Similarly, at the codebase level, Doug Clauson of Kiro (2026-12-11) emphasizes teaching agents to subtract: retrospective agents regularly analyze convergence and prune over-engineered or unnecessary code, paired with strict roadmap feature tiering to counter LLMs' bias toward codebase bloat.[^7]
 
 ## Organic Tooling and End-to-End Automation
 
@@ -68,10 +69,22 @@ Autonomous workflows offload long-running or parallel work from the developer's 
 - **Serverless managed agent sandboxes**: In Part 2 of the AFK Engineering series, Philipp Schmid (2026-12-09) demonstrates exposing the Antigravity harness through **Gemini Managed Agents** as an API-driven runtime running ephemeral Ubuntu VMs (4 vCPUs, 16 GB RAM, active only during agent loop execution).[^4] Decoupling conversation state (`Interaction.id`) from sandbox state (`interaction.environment_id`) lets multi-turn workflows and sub-agents reuse execution environments, demonstrated through an end-to-end GitHub pull request review agent connecting to a remote GitHub MCP server via an egress-proxied Credentials Vault (see [Agent Trust and Security](./agent-trust-and-security.md)).[^4]
 - **Git worktree isolation**: Using git worktrees lets parallel agents edit separate branches in isolated directories sharing a common monorepo base without file conflicts.[^1]
 
+## Five Stages of Workflow Evolution (One Session to Ultra Mode)
+
+Doug Clauson of Kiro (2026-12-11) argues that the core bottleneck in agentic engineering is not LLM generation speed, but human workflow constraints—attention spans, laptop closures, rigid pipelines, and manual code review loops.[^7] Bolting AI onto legacy workflows yields only 1.1x–1.2x productivity gains, whereas an internal Amazon study found that frontier teams restructuring their workflows around AI achieved a median 4.5x gain in normalized deployment velocity (and 10x+ for top teams).[^7]
+
+Drawing on **Kiro Crew**, Clauson maps five stages of autonomous workflow maturity:[^7]
+
+1. **Stage 1 — One Session**: Interactive turn-taking between a single developer and one agent, bottlenecked by human reading speed.[^7]
+2. **Stage 2 — Parallel Sessions**: Running 2–3 local agent sessions concurrently, where the human remains the primary bottleneck and feedback loop.[^7]
+3. **Stage 3 — Memory and Schedules**: Moving agents off local laptops onto remote, always-on cloud instances with persistent memory and cron schedules, scaling to 10–20 sessions per developer.[^7]
+4. **Stage 4 — Fixed Pipeline**: Implementing assembly-line workflows (`Triage → Implement → Review → Merge`), which break down when non-standard tasks stall the pipeline and cap out around 20–40 sessions.[^7]
+5. **Stage 5 — Ultra Mode**: An orchestrator agent dynamically manages up to 50+ concurrent worker agents—defining goals, spawning tasks, monitoring execution, resolving blocks, and evaluating output quality—supported by continuous automated testing, six specialized AI reviewers, and a post-merge Release Gate (see [Software Factories](./software-factories.md)).[^7]
+
 ## Evolving Practices & Tensions
 
-- **"Software factories" vs. codified taste**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. Ivan Leo (2026-12-09) pushed back, arguing that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1] More recently, Andrew Finch of Sonar (2026-12-10) reframed the [Software Factories](./software-factories.md) model around four defense-in-depth verification loops and a "dim, not dark" human oversight posture—including a Knowledge Loop that similarly feeds curated standards and past review learnings back into coding agents to cut PR review iterations from three laps to one.[^6]
-- **Per-project cloud VMs vs. serverless managed sandboxes**: Vercel's `eve` harness (2026-12-08) emphasizes durable serverless workflows to suspend compute during idle periods and avoid always-on VM costs (see [Agent Harness Design](./agent-harness-design.md))[^3]; Ivan Leo (2026-12-09) advocates granting agents isolated remote Debian VMs per project thread for long-running background tasks, web crawling, and parallel swarms out-of-band[^1]; and Philipp Schmid (2026-12-09) presents ephemeral serverless Ubuntu VMs in Gemini Managed Agents that stay active only during agent loop execution while preserving reusable sandbox state via `interaction.environment_id`.[^4]
+- **"Software factories" vs. codified taste**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. Ivan Leo (2026-12-09) pushed back, arguing that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1] Andrew Finch of Sonar (2026-12-10) reframed the [Software Factories](./software-factories.md) model around four defense-in-depth verification loops and a "dim, not dark" human oversight posture—including a Knowledge Loop that similarly feeds curated standards and past review learnings back into coding agents to cut PR review iterations from three laps to one.[^6] Most recently, Doug Clauson of Kiro (2026-12-11) noted that rigid fixed pipelines (Stage 4) indeed stall on non-standard work, but retained the software factory paradigm by transitioning to dynamic orchestrator-managed multi-agent fleets ("Ultra Mode") managing 50+ concurrent workers.[^7]
+- **Per-project cloud VMs vs. serverless managed sandboxes vs. always-on remote instances**: Vercel's `eve` harness (2026-12-08) emphasizes durable serverless workflows to suspend compute during idle periods and avoid always-on VM costs (see [Agent Harness Design](./agent-harness-design.md))[^3]; Ivan Leo (2026-12-09) advocates granting agents isolated remote Debian VMs per project thread for long-running background tasks, web crawling, and parallel swarms out-of-band[^1]; Philipp Schmid (2026-12-09) presents ephemeral serverless Ubuntu VMs in Gemini Managed Agents that stay active only during agent loop execution while preserving reusable sandbox state via `interaction.environment_id`[^4]; and Clauson (2026-12-11) highlights moving agents off local laptops onto always-on remote cloud instances with persistent memory and cron schedules as the transition step (Stage 3) enabling 10–20+ concurrent sessions per developer.[^7]
 
 [^1]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
@@ -79,3 +92,4 @@ Autonomous workflows offload long-running or parallel work from the developer's 
 [^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
 [^5]: [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](../sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Developer Experience, Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/G1vNAkHrKIQ)).
 [^6]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).
+[^7]: [Ship More as a Team of One with Kiro Crew](../sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), 2026-12-11 ([YouTube](https://youtu.be/dhlpFrzDyoU)).

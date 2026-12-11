@@ -88,3 +88,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Integrated [What Your AI Doesn't Know: The Latest Trends in Agent Searches](sources/2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-sea-4p4t9f.md)
 - Created [Agentic Web Search](wiki/agentic-web-search.md)
 - Added candidates: ATLAS Benchmark, Exa & Exa Connect
+
+## 2026-12-11T15:00:44.367Z — integrate-dhlpFrzDyoU
+
+- Integrated [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Added candidate: Kiro & Kiro Crew

@@ -8,12 +8,13 @@ tags:
   - code-review
   - coding-agents
   - human-in-the-loop
-updated: 2026-12-10
+updated: 2026-12-11
 sources:
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
   - 2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
+  - 2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md
 ---
 
 # Software Factories
@@ -47,14 +48,27 @@ Finch argues that automated software factories should operate **"dim, not dark"*
 - Reviewing software architecture
 - Supplying product intent and trade-offs
 
+## High-Velocity Multi-Agent Factories (Kiro Crew)
+
+Doug Clauson of Kiro (2026-12-11) reports that bolting AI code generation onto legacy engineering processes typically yields only 1.1x–1.2x productivity gains, whereas an internal Amazon study found that frontier teams restructuring their workflows around AI achieved a median 4.5x gain in normalized deployment velocity, with top teams exceeding 10x+.[^5] Across **Kiro Crew**—an open-source multi-agent extension originally built internally at Amazon (scaling to over 40,000 internal users in under two months and accumulating 16,500+ merged external PRs at an average of 3,343 PRs per week across 330+ contributors)—only ~10% of merged PRs are brand new features; the remaining 90% consist of unit and integration tests, bug fixes, and UI/UX papercut refinements.[^5]
+
+From scaling Kiro Crew to orchestrator-managed multi-agent factories ("Ultra Mode", managing 50+ concurrent worker agents; see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)), Clauson identifies four operational practices:[^5]
+
+1. **Test Everything**: Because humans cannot review every line of generated code, automated test suites must execute across all changes; Kiro Crew allocates ~20% of its compute and engineering effort to continuous tests and checks.[^5]
+2. **Multi-Perspective Automated Code Review**: To break human review bottlenecks, manual code reviews are replaced by six specialized AI reviewers issuing a binary pass/fail (red/green) verdict: two Code Reviewers running on different model families (to avoid single-model blind spots), a Design reviewer for structural fit, a First Principles reviewer, a UX screenshot reviewer, and a Security scope reviewer.[^5] When a review fails, a dedicated `prepare-pr` skill agent pulls the feedback, applies fixes, and re-pushes the PR.[^5]
+3. **Teach Agents to Subtract**: Because unchecked LLMs tend to over-engineer and bloat codebases, retrospective agents periodically analyze convergence and prune unnecessary code, reinforced by strict roadmap feature tiering to curb scope creep.[^5]
+4. **Post-Merge Release Gate and Continuous Security**: Merging a PR is not treated as the final verification step; a **Release Gate** agent clones the repository, installs dependencies, builds the application, and validates core end-to-end user flows alongside hourly, daily, and continuous pen-testing agents.[^5]
+
 ## Evolving Practices & Tensions
 
-Talks in late 2026 reflect active debate over how software factories should verify code and whether the "factory" metaphor itself is the right abstraction:
+Talks in late 2026 reflect active debate over how software factories should verify code, gate merges, and structure automation:
 
-- **Pre-merge PR checks vs. post-merge reality simulation**: Ankit Mathur of Databricks (2026-12-08) argues that in high-throughput software factories where agents merge dozens of PRs per minute, traditional PR testing and unit tests become obsolete because branches go stale immediately; he favors validating changes via post-merge reality simulation on full-stack copy-on-write production reproductions (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] In contrast, Andrew Finch of Sonar (2026-12-10) retains and expands pre-merge PR verification (Loop 1) with cross-PR conflict checks, static analysis, blast-radius risk bands, and structured merge evidence, pairing it with post-deploy telemetry verification (Loop 2) and full-codebase maintenance scans (Loop 3).[^1]
-- **Structured software factories vs. codified taste**: Earlier talks framed enterprise autonomy around issue-to-PR software factories (Databricks and Vercel, 2026-12-08).[^2][^3] Ivan Leo of Google DeepMind (2026-12-09) pushed back against building rigid "software factories," advocating instead for codifying personal engineering taste, fast verification harnesses, organic tooling, and a weekly rule-pruning learning loop (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^4] Finch (2026-12-10) revisits the factory model from an organizational quality-assurance perspective, reframing it as a "dim, not dark" defense-in-depth system whose Knowledge Loop (Loop 4) similarly feeds curated standards and past review learnings back into coding agents.[^1]
+- **Pre-merge PR checks vs. post-merge verification**: Ankit Mathur of Databricks (2026-12-08) argues that in high-throughput software factories where agents merge dozens of PRs per minute, traditional PR testing and unit tests become obsolete because branches go stale immediately; he favors validating changes via post-merge reality simulation on full-stack copy-on-write production reproductions (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] In contrast, Andrew Finch of Sonar (2026-12-10) retains and expands pre-merge PR verification (Loop 1) with cross-PR conflict checks, static analysis, blast-radius risk bands, and structured merge evidence, pairing it with post-deploy telemetry verification (Loop 2) and full-codebase maintenance scans (Loop 3).[^1] Doug Clauson of Kiro (2026-12-11) similarly combines pre-merge automated multi-perspective AI review and continuous testing (~20% of compute) with a post-merge Release Gate agent and continuous pen-testing agents.[^5]
+- **Structured merge evidence vs. binary automated review gates**: Finch (2026-12-10) explicitly favors gating merges on structured evidence (findings, quality gates, vulnerability reports, and risk bands) rather than binary pass/fail flags, keeping humans in a "dim, not dark" role to audit high-risk changes and verify merge evidence.[^1] By contrast, Clauson (2026-12-11) replaces manual code review with six specialized multi-model AI reviewers issuing binary red/green verdicts and an automated `prepare-pr` fix loop, treating human review loops as a primary throughput bottleneck.[^5]
+- **Structured software factories vs. codified taste and dynamic orchestration**: Earlier talks framed enterprise autonomy around issue-to-PR software factories (Databricks and Vercel, 2026-12-08).[^2][^3] Ivan Leo of Google DeepMind (2026-12-09) pushed back against building rigid "software factories," advocating instead for codifying personal engineering taste, fast verification harnesses, organic tooling, and a weekly rule-pruning learning loop (see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)).[^4] Finch (2026-12-10) revisits the factory model from an organizational quality-assurance perspective, reframing it as a "dim, not dark" defense-in-depth system whose Knowledge Loop (Loop 4) similarly feeds curated standards and past review learnings back into coding agents.[^1] Clauson (2026-12-11) agrees that rigid assembly-line pipelines (`Triage → Implement → Review → Merge`) stall on non-standard tasks and cap out at 20–40 sessions, but preserves the software factory model by moving to dynamic orchestrator-managed worker fleets ("Ultra Mode") paired with retrospective code-subtraction agents.[^5]
 
 [^1]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).
 [^2]: [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](../sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Member of Technical Staff, Databricks), 2026-12-08 ([YouTube](https://youtu.be/1KedACPCONk)).
 [^3]: [Build Your Own Agent Harness with eve and Vercel](../sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), 2026-12-08 ([YouTube](https://youtu.be/8ySD9XA19_Y)).
 [^4]: [AFK Engineering (Part 1): From Terminal to Remote Agents](../sources/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md) — Ivan Leo (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/GURwzKssTnk)).
+[^5]: [Ship More as a Team of One with Kiro Crew](../sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), 2026-12-11 ([YouTube](https://youtu.be/dhlpFrzDyoU)).
