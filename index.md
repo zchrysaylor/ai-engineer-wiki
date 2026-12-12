@@ -10,6 +10,7 @@
 - [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md) — Operational practices for "AFK" (Away From Keyboard) software engineering with autonomous coding agents, including codifying taste, verification harnesses, rule-pruning loops, organic CLI tooling, and remote execution.
 - [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md) — Architectures that decouple compute from storage via copy-on-write branching to let multi-agent workforces safely explore parallel hypotheses across data platforms, conversation state, memory, and sandboxes.
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
+- [Enterprise Agent Swarms](wiki/enterprise-agent-swarms.md) — Architectural patterns, operational loops, departmental use cases, and security rules for running internal company workflows on coordinated AI agent swarms.
 - [Software Factories](wiki/software-factories.md) — Architectural models and defense-in-depth verification loops for AI-automated software development lifecycles, balancing high-velocity agent code generation with structured merge evidence and human oversight.
 - [Voice and Audio Agents](wiki/voice-and-audio-agents.md) — Architectures, capabilities, and tradeoffs for voice-driven AI agents, covering intent-resolving speech transcription, prompt-based voice synthesis, native real-time multimodal WebSocket APIs, and cascaded vs. end-to-end audio pipelines.
 
@@ -27,4 +28,5 @@
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), AI Engineer, 2026-12-11.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.
+- [What It Takes to Run a Company on Agent Swarms](sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md) — Karan Vaidya (CTO & Co-Founder, Composio), AI Engineer, 2026-12-12.
 - [What Your AI Doesn't Know: The Latest Trends in Agent Searches](sources/2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-sea-4p4t9f.md) — Jeffrey Pinner (CTO, Exa), AI Engineer, 2026-12-10.

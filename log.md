@@ -112,3 +112,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Added candidate: Factory & Droid
+
+## 2026-12-12T21:00:48.192Z — integrate-UexsaUJzmjg
+
+- Integrated [What It Takes to Run a Company on Agent Swarms](sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md)
+- Created [Enterprise Agent Swarms](wiki/enterprise-agent-swarms.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidate: Composio & Composio Firewall
+- Updated candidates: Prompt Injection Defense, Agentic Security Incident Response
