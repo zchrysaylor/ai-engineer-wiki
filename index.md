@@ -20,6 +20,7 @@
 - [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Google DeepMind), AI Engineer, 2026-12-09.
 - [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), AI Engineer, 2026-12-08.
 - [Building a Safe Software Factory](sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Sonar), AI Engineer, 2026-12-10.
+- [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Factory), AI Engineer, 2026-12-12.
 - [Forget AGI. You're Surrounded by Low-Hanging Fruit](sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, AI Engineer, 2026-12-11.
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.

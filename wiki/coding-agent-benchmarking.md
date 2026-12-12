@@ -6,10 +6,11 @@ tags:
   - benchmarking
   - evaluation
   - token-efficiency
-updated: 2026-12-08
+updated: 2026-12-12
 sources:
   - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
+  - 2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md
 ---
 
 # Coding Agent Benchmarking
@@ -40,6 +41,12 @@ Philipp Schmid argues that agent engineering is shifting toward **tokens per sol
 
 However, higher token volume is not universally negative across all evaluation contexts. In Justin Poehnelt's migration benchmark, where baseline agents failed to complete any real-world runs (0/8), adding skills and static analysis rules increased median token consumption (40.8M for Skills + Rules and 46.6M for Skills alone, versus 17.9M for baseline) because guided agents actively verified and refactored instead of stopping early.[^1]
 
+Luke Alvoeiro of Factory (2026-12-12) similarly demonstrates how tool-invocation design dominates long-horizon efficiency: on a benchmark moving 150 Linear tickets, direct model tool calls required 300 inference calls and 1 million tokens, whereas programmatic tool calling ("code mode") completed the task in 189 internal script executions, 1 inference call, and 60k tokens.[^3] On Terminal-Bench 4, Factory's Droid achieved higher pass rates at 24% lower cost compared to Devin, OpenCode, Claude Code, and Cursor.[^3]
+
+### Regret-Free Merge Rate (Production Evaluation)
+
+Beyond offline benchmark suites, Alvoeiro proposes the **Regret-Free Merge Rate**—the percentage of merged pull requests (human- or AI-authored) that never require a revert, hotfix, or follow-up regression bug fix—as the primary optimization metric for autonomous software engineering agents in production (see [Software Factories](./software-factories.md)).[^3]
+
 ### Behavioral Trajectory Inspection
 
 Inspecting raw execution traces and session timelines surfaces structural differences between models and configurations that aggregate scores miss:
@@ -56,3 +63,4 @@ Inspecting raw execution traces and session timelines surfaces structural differ
 
 [^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
 [^2]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
+[^3]: [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](../sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Member of Technical Staff, Factory), 2026-12-12 ([YouTube](https://youtu.be/PEkRWqhBbl4)).

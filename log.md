@@ -103,3 +103,12 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Software Factories](wiki/software-factories.md)
 - Updated [Agent Skills](wiki/agent-skills.md)
 - Added candidates: lplan, ios-serve-sim, AgentsInTheCloud
+
+## 2026-12-12T15:00:47.221Z — integrate-PEkRWqhBbl4
+
+- Integrated [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Added candidate: Factory & Droid
