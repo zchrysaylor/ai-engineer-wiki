@@ -8,7 +8,7 @@ tags:
   - least-privilege
   - observability
   - mcp
-updated: 2026-12-12
+updated: 2026-12-13
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -16,6 +16,7 @@ sources:
   - 2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
   - 2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md
+  - 2026-12-13-agentic-code-review-with-omnigent-tqwejh.md
 ---
 
 # Agent Trust and Security
@@ -71,6 +72,7 @@ Four architectural patterns enforce these boundaries:
 - **Per-user identity binding**: In multi-user enterprise channels, shared service accounts force a tradeoff where broad permissions expose sensitive systems while narrow permissions render the agent ineffective.[^3] Scoping agent tool permissions directly to the invoking user's OAuth credentials (such as user-specific Notion tokens via `Vercel Connect`) prevents privilege escalation across users.[^3]
 - **Self-hosted sandboxes with MCP tunnels**: Pairing customer-hosted sandboxes with a private MCP tunnel to a hosted agent loop keeps code execution, files, and private networks inside the customer's cloud rather than routing MCP traffic over the public internet.[^1]
 - **Tiered Base and Ceiling Policies**: Built with NVIDIA OpenShell and Claude Managed Agents (referenced in `anthropics/claude-quickstarts` at `managed-agents/self-hosted-sandboxes/openshell-policy`), YAML policies define a minimal **Base policy** (allowed domains, paths, HTTP methods, and executables), a human-signed **Ceiling policy** (absolute maximum permitted scope), and dynamic per-session policies in between.[^1] Agents can request expanded access up to—never beyond—the ceiling (such as allowing `example.com` while blocking `github.com`), earn promotion from `ask` to `auto` after a clean track record (for example, 50 checked sessions without human intervention), suffer immediate demotion back to `ask` on a single escalation, and have unused permissions shrunk back toward the base.[^1]
+- **Declarative CEL policy enforcement and OS-level sandboxing**: In Databricks' Omnigent meta-harness (2026-12-13), Elise Gonzales and Bradford Chang pair OS-level sandboxing with **Common Expression Language (CEL)**—a fast, non-Turing-complete expression language—to dynamically evaluate and block unsafe tool calls across wrapped coding harnesses.[^7] For example, applying a `no_search` CEL policy restricts an automated PR repair agent from executing unauthorized repository-wide searches, arbitrary tool calls, or unauthorized network access to prevent overreach and credential leakage.[^7]
 
 ### Layer 3: Watch — Live Interception, Offline Audits, and Telemetry
 
@@ -103,3 +105,4 @@ Beyond containing misbehaving agents, Ankit Mathur of Databricks describes apply
 [^4]: [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](../sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), 2026-12-09 ([YouTube](https://youtu.be/8y9S9nh60zQ)).
 [^5]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).
 [^6]: [What It Takes to Run a Company on Agent Swarms](../sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md) — Karan Vaidya (CTO & Co-Founder, Composio), 2026-12-12 ([YouTube](https://youtu.be/UexsaUJzmjg)).
+[^7]: [Agentic Code Review with Omnigent](../sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales (Product Manager, Databricks) & Bradford Chang (Solutions Architect, Databricks), 2026-12-13 ([YouTube](https://youtu.be/TqWEJhxcWzk)).

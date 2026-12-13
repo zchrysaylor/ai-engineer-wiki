@@ -128,3 +128,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Added candidates: vLLM Agentic API, llm-d
 - Updated candidates: NVIDIA OpenShell, Agent Memory Management
+
+## 2026-12-13T21:00:51.418Z — integrate-TqWEJhxcWzk
+
+- Integrated [Agentic Code Review with Omnigent](sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidates: Omnigent, CEL (Common Expression Language) Agent Policies
