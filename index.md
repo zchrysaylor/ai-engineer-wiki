@@ -6,6 +6,7 @@
 - [Agent Skills](wiki/agent-skills.md) — Reusable and disposable context instruction sets that guide AI coding agents through architectural conventions and codebase transformations.
 - [Agent Trust and Security](wiki/agent-trust-and-security.md) — Conceptual foundations and a four-layer engineering architecture (Model, Bound, Watch, Respond) for building trustworthy-by-default AI agent systems.
 - [Agentic Codebase Migrations](wiki/agentic-codebase-migrations.md) — Methodologies, failure modes, and empirical benchmarks for executing large-scale codebase migrations with AI coding agents.
+- [Agentic Server Runtimes and Open Inference](wiki/agentic-server-runtimes.md) — Architecture of stateful server-side agentic APIs, open-source self-hosted inference runtimes like vLLM Agentic API, disaggregated prefill/decode serving, and shared-prefix KV caching for agent swarms.
 - [Agentic Web Search](wiki/agentic-web-search.md) — Why AI agents outgrow parametric memory and traditional keyword search, and how semantic vector search engines, unified proprietary datasets, and dense highlight extraction improve retrieval accuracy while cutting token costs.
 - [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md) — Operational practices for "AFK" (Away From Keyboard) software engineering with autonomous coding agents, including codifying taste, verification harnesses, rule-pruning loops, organic CLI tooling, and remote execution.
 - [Branchable Agent Infrastructure](wiki/branchable-agent-infrastructure.md) — Architectures that decouple compute from storage via copy-on-write branching to let multi-agent workforces safely explore parallel hypotheses across data platforms, conversation state, memory, and sandboxes.
@@ -24,6 +25,7 @@
 - [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Factory), AI Engineer, 2026-12-12.
 - [Forget AGI. You're Surrounded by Low-Hanging Fruit](sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, AI Engineer, 2026-12-11.
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
+- [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](sources/2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arc-8qajcr.md) — Francisco Javier Arceo (Baseten), AI Engineer, 2026-12-13.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), AI Engineer, 2026-12-11.

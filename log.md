@@ -120,3 +120,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidate: Composio & Composio Firewall
 - Updated candidates: Prompt Injection Defense, Agentic Security Incident Response
+
+## 2026-12-13T15:00:54.386Z — integrate-8qaJcrhTraA
+
+- Integrated [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](sources/2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arc-8qajcr.md)
+- Created [Agentic Server Runtimes and Open Inference](wiki/agentic-server-runtimes.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Added candidates: vLLM Agentic API, llm-d
+- Updated candidates: NVIDIA OpenShell, Agent Memory Management
