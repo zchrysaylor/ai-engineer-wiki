@@ -8,7 +8,7 @@ tags:
   - code-review
   - coding-agents
   - human-in-the-loop
-updated: 2026-12-13
+updated: 2026-12-14
 sources:
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -18,6 +18,7 @@ sources:
   - 2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md
   - 2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md
   - 2026-12-13-agentic-code-review-with-omnigent-tqwejh.md
+  - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
 ---
 
 # Software Factories
@@ -107,6 +108,8 @@ Elise Gonzales and Bradford Chang of Databricks (2026-12-13) underscore how rapi
 - **Declarative reviewer tuning**: Teams configure custom agents, review focus, and underlying models via YAML (`review.yml` and `models.yaml`)—for example, instructing reviewers to skip style nitpicks, require file and line evidence for findings, or swap models from Sonnet to Opus for deeper analysis.[^8]
 - **On-demand automated bug repair and SDLC sweeps**: Maintainers invoke repair agents directly via PR comments (such as `/repair ...`) to generate inline GitHub PR suggestions containing corrected code alongside new regression tests, constrained by OS-level sandboxes and Common Expression Language (CEL) policies (see [Agent Trust and Security](./agent-trust-and-security.md)).[^8] Beyond PR review and repair, Databricks uses Omnigent for P0/P1 auto-triage, fast first responses, auto-reproducing open-source GitHub issues and preparing validated candidate PRs for maintainers, scheduled codebase sweeps, and automated release note generation.[^8]
 
+Charlie Meyer of Cognition (2026-12-14) demonstrates a parallel multi-agent review pattern inside Slack with **Devin**: Devin spawns multiple specialized sub-agents (such as Opus 5.5 and Astra) to perform parallel code reviews, synthesizes their findings, and deduplicates bugs before reporting back, while persisting team review criteria (code quality, DRY/KISS principles, and blast-radius analysis) in a shared file store across threads.[^9] In automated vulnerability triage—demonstrated on a Node.js Brotli RCE advisory—Devin verifies application exposure, bumps affected dependencies, opens fix PRs, runs test suites, and signals completion directly in Slack.[^9]
+
 ## Evolving Practices & Tensions
 
 Talks in late 2026 reflect active debate over how software factories should verify code, gate merges, and structure automation:
@@ -123,3 +126,4 @@ Talks in late 2026 reflect active debate over how software factories should veri
 [^6]: [Forget AGI. You're Surrounded by Low-Hanging Fruit](../sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, 2026-12-11 ([YouTube](https://youtu.be/-ZQHi-OiED0)).
 [^7]: [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](../sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Member of Technical Staff, Factory), 2026-12-12 ([YouTube](https://youtu.be/PEkRWqhBbl4)).
 [^8]: [Agentic Code Review with Omnigent](../sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales (Product Manager, Databricks) & Bradford Chang (Solutions Architect, Databricks), 2026-12-13 ([YouTube](https://youtu.be/TqWEJhxcWzk)).
+[^9]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).

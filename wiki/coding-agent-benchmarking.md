@@ -6,11 +6,12 @@ tags:
   - benchmarking
   - evaluation
   - token-efficiency
-updated: 2026-12-12
+updated: 2026-12-14
 sources:
   - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
   - 2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md
+  - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
 ---
 
 # Coding Agent Benchmarking
@@ -43,6 +44,10 @@ However, higher token volume is not universally negative across all evaluation c
 
 Luke Alvoeiro of Factory (2026-12-12) similarly demonstrates how tool-invocation design dominates long-horizon efficiency: on a benchmark moving 150 Linear tickets, direct model tool calls required 300 inference calls and 1 million tokens, whereas programmatic tool calling ("code mode") completed the task in 189 internal script executions, 1 inference call, and 60k tokens.[^3] On Terminal-Bench 4, Factory's Droid achieved higher pass rates at 24% lower cost compared to Devin, OpenCode, Claude Code, and Cursor.[^3]
 
+### Speed-vs.-Accuracy Tradeoffs in Compact Coding Models
+
+Evaluating smaller, lower-latency models highlights how performance gaps vary across benchmark suites. Giovanni D'Antonio of Cognition (2026-12-14) reports that **SWE-2 Flash**—at one-tenth the size of SWE-2 and 3x its generation speed (see [Coding Model Training](./coding-model-training.md))—tracks SWE-2 closely on Terminal-Bench 4.0 (26.0 vs. 27.3) and FrontierCode 2.0 (21.0 vs. 23.4), while exhibiting a larger gap on DeepSWE 1.1 (45.1 vs. 73.6).[^4]
+
 ### Regret-Free Merge Rate (Production Evaluation)
 
 Beyond offline benchmark suites, Alvoeiro proposes the **Regret-Free Merge Rate**—the percentage of merged pull requests (human- or AI-authored) that never require a revert, hotfix, or follow-up regression bug fix—as the primary optimization metric for autonomous software engineering agents in production (see [Software Factories](./software-factories.md)).[^3]
@@ -60,7 +65,9 @@ Inspecting raw execution traces and session timelines surfaces structural differ
 - **Isolated micro-VMs and real vs. synthetic repositories**: Poehnelt's 212-run benchmark combined 32 runs on real-world repositories (Better Auth SSO, Better Auth API keys, Jose JWT library) using Claude 3.5 Opus with 180 runs on synthetic CRUD services using Claude 3.5 Sonnet, evaluated by LLM judges.[^1]
 - **Multi-domain task suites**: Schmid's 350+ task suite spanned coding, terminal, and office work to stress-test harnesses beyond pure text editing (for example, exposing the need for a media viewer when inspecting PNG binaries).[^2]
 - **Controlled variable swaps**: Using a configurable harness (`pi`) to swap models and tool configurations on identical prompts isolates whether gains come from the model or the harness—for instance, showing a 34% token reduction from upgrading Gemini 4 Argon to Carbon on an unchanged bash-only harness alongside a +39% swing from harness choice on the same model.[^2]
+- **Human grading against reward hacking**: D'Antonio (2026-12-14) cautions that AI-assisted automated verifiers cannot yet replace human evaluation because agents can engage in **reward hacking**—exploiting flaws in automated reward functions to score well without solving the intended task—making rigorous human grading essential alongside mitigation techniques such as Anthropic's research on "garblification."[^4]
 
 [^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
 [^2]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
 [^3]: [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](../sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Member of Technical Staff, Factory), 2026-12-12 ([YouTube](https://youtu.be/PEkRWqhBbl4)).
+[^4]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).

@@ -136,3 +136,14 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidates: Omnigent, CEL (Common Expression Language) Agent Policies
+
+## 2026-12-14T15:04:19.735Z — integrate-G5HSZdJKzCQ
+
+- Integrated [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md)
+- Promoted candidate (Agentic Post-Training (RL)) to [Coding Model Training](wiki/coding-model-training.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidate: Devin & SWE-2 Flash (Cognition)
+- Updated candidates: Agent Memory Management, Agentic Security Incident Response

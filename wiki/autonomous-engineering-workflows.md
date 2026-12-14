@@ -7,7 +7,7 @@ tags:
   - verification
   - context-management
   - developer-tooling
-updated: 2026-12-12
+updated: 2026-12-14
 sources:
   - 2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-gurwzk.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -18,6 +18,7 @@ sources:
   - 2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md
   - 2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md
   - 2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md
+  - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
 ---
 
 # Autonomous Engineering Workflows
@@ -93,6 +94,15 @@ Lucas Meijer (2026-12-11) frames daily developer-agent interaction around **cogn
 - **Streamed mobile simulators and agentic end-user testing**: For cross-platform verification, Evan Bacon's `ios-serve-sim` (`github.com/EvanBacon/serve-sim`) streams an SSH Mac Mini iOS simulator into web browser windows on Linux instances, enabling cloud agents to verify mobile edge cases such as soft-keyboard screen occlusion.[^8] Meijer also demonstrates **agentic end-user testing**, prompting a black-box agent without source code access to test a deployed application and generate narrated MP4 videos with karaoke subtitles explaining discovered bugs.[^8]
 - **Local parallel offloading (`AgentsInTheCloud`)**: To offload parallel workstreams locally without heavy orchestration infrastructure, Meijer demonstrates `AgentsInTheCloud` (`agentsinthecloud.com`), an open-source self-hosted orchestrator for isolated dev workspaces featuring a "Launch Composer" that spawns parallel agent tasks directly as note-taking to-do items.[^8]
 
+## Slack-Native Team Workflows and Eliminating the "Meat Proxy" (Devin)
+
+Charlie Meyer of Cognition (2026-12-14) demonstrates embedding **Devin** directly into team Slack channels to reduce context switching across chat pings, Notion docs, and local IDEs and to eliminate the **"meat proxy"** anti-pattern—where human engineers act merely as manual intermediaries relaying messages, running commands, merging PRs, or pinging stakeholders.[^10]
+
+- **Dedicated public agent channels and scheduled digests**: Running Devin in a company-public personal assistant channel (such as `#charlie-devin`) with persistent memory of the channel's full message history allows engineers to query past context or add tasks in natural language, backed by a 10:00 AM daily trigger summarizing TODOs, unresolved blockers, and carry-over work.[^10]
+- **Input-to-outcome mapping and division of labor**: Incoming Slack threads map directly to automated execution outcomes—bug reports to deployed and verified fixes, general questions to repo-grounded answers, feature asks to built, tested, and documented implementations, and investigations to root-cause analyses and merged fix PRs.[^10] Under this division of labor, **humans act as planners** (PR review strategy, product direction, deciding whether to build) while **agents handle execution** (answering codebase questions, implementing PRs, debugging, and running tests).[^10]
+- **Shared cross-thread memory and queue unblocking**: An auto-triage automation on top of Slack channels connects to a persistent file store readable and writable by all spawned sub-agents, letting Devin remember PR review preferences (such as DRY/KISS principles and blast-radius analysis) across threads, scan open PRs for merge conflicts, ping reviewers automatically, and post production milestone updates directly to team channels.[^10]
+- **Agent-to-agent coordination and non-technical enablement**: Separate team members' Devin instances interact directly inside Slack—for example, one engineer's Devin requesting PR reviews and status updates from another's Devin.[^10] Non-technical stakeholders (such as product managers and business leads) can also report issues or request UI changes in Slack, with Devin launching local web application previews and returning live links so team members can test changes directly.[^10]
+
 ## Evolving Practices & Tensions
 
 - **"Software factories" vs. codified taste vs. pragmatic "low-hanging fruit"**: Earlier talks framed autonomous engineering around "software factories"—such as Databricks' vision of high-throughput pipelines merging dozens of PRs per minute validated by post-merge reality simulation (2026-12-08)[^2] and Vercel's taxonomy listing issue-to-PR software factories as a core enterprise agent archetype (2026-12-08)[^3]. Ivan Leo (2026-12-09) pushed back, arguing that AI engineering in 2026 has shifted away from building rigid "software factories" toward codifying personal software engineering taste, verification harnesses, and lightweight organic tooling.[^1] Andrew Finch of Sonar (2026-12-10) reframed the [Software Factories](./software-factories.md) model around four defense-in-depth verification loops and a "dim, not dark" human oversight posture—including a Knowledge Loop that similarly feeds curated standards and past review learnings back into coding agents to cut PR review iterations from three laps to one.[^6] Doug Clauson of Kiro (2026-12-11) noted that rigid fixed pipelines (Stage 4) indeed stall on non-standard work, but retained the software factory paradigm by transitioning to dynamic orchestrator-managed multi-agent fleets ("Ultra Mode") managing 50+ concurrent workers.[^7] On the same day, Lucas Meijer (2026-12-11) warned against becoming an "architect astronaut" constructing hyper-complex multi-agent topologies, advocating instead for solving immediate daily developer friction points ("low-hanging fruit") through cognitive ergonomics, `/simplify` refactoring passes, and environment constraints.[^8] Luke Alvoeiro of Factory (2026-12-12) similarly reported that static upfront "Missions" and hard-coded agent DAGs failed from scope creep and rigidity, shifting to dynamically orchestrated standing **Workstreams** where teams earn autonomy incrementally from L1 (human approval on spec, PR, and merge) to L4 (auto-merge) and engineers act as system regulators (see [Software Factories](./software-factories.md)).[^9]
@@ -108,3 +118,4 @@ Lucas Meijer (2026-12-11) frames daily developer-agent interaction around **cogn
 [^7]: [Ship More as a Team of One with Kiro Crew](../sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), 2026-12-11 ([YouTube](https://youtu.be/dhlpFrzDyoU)).
 [^8]: [Forget AGI. You're Surrounded by Low-Hanging Fruit](../sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, 2026-12-11 ([YouTube](https://youtu.be/-ZQHi-OiED0)).
 [^9]: [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](../sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Member of Technical Staff, Factory), 2026-12-12 ([YouTube](https://youtu.be/PEkRWqhBbl4)).
+[^10]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).

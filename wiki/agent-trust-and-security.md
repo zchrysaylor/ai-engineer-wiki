@@ -8,7 +8,7 @@ tags:
   - least-privilege
   - observability
   - mcp
-updated: 2026-12-13
+updated: 2026-12-14
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -17,6 +17,7 @@ sources:
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
   - 2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md
   - 2026-12-13-agentic-code-review-with-omnigent-tqwejh.md
+  - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
 ---
 
 # Agent Trust and Security
@@ -49,6 +50,7 @@ Mapping Mayer et al.'s (1995) pillars of human trustworthiness—Ability, Benevo
 - **Capability**: Competence across tasks, acknowledging "jagged intelligence" (for example, trusting Opus 5.5 to rewrite a codebase in Rust while not trusting it for stand-up comedy).[^1]
 - **Alignment**: Combining benevolence and integrity so the model pursues user goals within defined limits and resists prompt injection.[^1]
 - **Safeguards**: Hard protections blocking severe misuse such as bioweapons or cyberattacks, alongside anti-distillation defenses.[^1]
+- **Cyber defense training and data provenance**: In coding model development, Cognition (2026-12-14) incorporates cyber defense training into SWE-2 Flash to strengthen vulnerability identification and secure code generation, and emphasizes fully US-based training data lineage to provide regulatory transparency and provenance for enterprise deployments (see [Coding Model Training](./coding-model-training.md)).[^8]
 
 ### Layer 2: Bound — Appropriate Trust, Sandboxing, and Policy Ceilings
 
@@ -90,7 +92,7 @@ When an agent misbehaves or is compromised, compartmentalized "walls"—narrow k
 2. **Revoke**: Rotate compromised keys and archive affected sessions.[^1]
 3. **Narrow**: Sign a stricter ceiling policy, such as cutting off all network access across agents.[^1]
 
-For proactive posture checks, Anthropic provides the `/claude-api managed-agents-secure` Claude Code CLI skill to inspect agents, sessions, environments, and vaults and generate an automated security assessment.[^1]
+For proactive posture checks, Anthropic provides the `/claude-api managed-agents-secure` Claude Code CLI skill to inspect agents, sessions, environments, and vaults and generate an automated security assessment.[^1] Similarly, Charlie Meyer of Cognition (2026-12-14) describes red-teaming coding agents against unauthenticated access, privilege escalation, cross-tenant data leaks, and third-party SBoM vulnerabilities, alongside using Devin for automated vulnerability triage—such as verifying exposure to a Node.js Brotli RCE advisory, bumping dependencies, opening fix PRs, and running tests directly from Slack.[^8]
 
 Beyond containing misbehaving agents, Ankit Mathur of Databricks describes applying isolated, branchable execution environments to **agentic security incident response** (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] When anomalous network egress is detected, an agent forks its conversation, memory, and sandbox state into parallel branches—each with a dedicated workspace copy and controlled network egress—to investigate competing hypotheses such as recent deployment changes versus compromised IAM credentials without risking production.[^2] Karan Vaidya of Composio (2026-12-12) highlights the urgency of automated defense: the window between patch availability and active exploitation shrank from 63 days (2018–2020) to negative 7 days in 2025, with 80–90% of state-backed hacking campaigns orchestrated autonomously by AI agents requiring only 4 to 6 human interventions, motivating Composio's continuous Security Swarm (a parent swarm analyzing CVE and vendor advisories every 3 hours and child swarms hunting 118 known incident types across 6 surface areas every 30 minutes).[^6]
 
@@ -106,3 +108,4 @@ Beyond containing misbehaving agents, Ankit Mathur of Databricks describes apply
 [^5]: [Building a Safe Software Factory](../sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Staff Software Engineer - Sonar), 2026-12-10 ([YouTube](https://youtu.be/c3Zw3I_aowU)).
 [^6]: [What It Takes to Run a Company on Agent Swarms](../sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md) — Karan Vaidya (CTO & Co-Founder, Composio), 2026-12-12 ([YouTube](https://youtu.be/UexsaUJzmjg)).
 [^7]: [Agentic Code Review with Omnigent](../sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales (Product Manager, Databricks) & Bradford Chang (Solutions Architect, Databricks), 2026-12-13 ([YouTube](https://youtu.be/TqWEJhxcWzk)).
+[^8]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).
