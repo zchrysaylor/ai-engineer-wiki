@@ -13,7 +13,7 @@
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
 - [Coding Model Training](wiki/coding-model-training.md) — Training pipelines for software engineering models—covering pre-training, mid-training for domain capability injection, agentic reinforcement learning post-training, compact model tradeoffs, and reward hacking risks.
 - [Enterprise Agent Swarms](wiki/enterprise-agent-swarms.md) — Architectural patterns, operational loops, departmental use cases, and security rules for running internal company workflows on coordinated AI agent swarms.
-- [Software Factories](wiki/software-factories.md) — Architectural models and defense-in-depth verification loops for AI-automated software development lifecycles, balancing high-velocity agent code generation with structured merge evidence and human oversight.
+- [Software Factories](wiki/software-factories.md) — Architectural models, multiplayer concurrency primitives, and defense-in-depth verification loops for AI-automated software development lifecycles, balancing high-velocity agent code generation with structured merge evidence and human oversight.
 - [Voice and Audio Agents](wiki/voice-and-audio-agents.md) — Architectures, capabilities, and tradeoffs for voice-driven AI agents, covering intent-resolving speech transcription, prompt-based voice synthesis, native real-time multimodal WebSocket APIs, and cascaded vs. end-to-end audio pipelines.
 
 ## Source Notes
@@ -30,6 +30,7 @@
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](sources/2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arc-8qajcr.md) — Francisco Javier Arceo (Baseten), AI Engineer, 2026-12-13.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
+- [Multiplayer Software Factories — Patrick Debois, Tessl](sources/2026-12-14-multiplayer-software-factories-patrick-debois-tessl-jff02e.md) — Patrick Debois (Tessl), AI Engineer, 2026-12-14.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), AI Engineer, 2026-12-11.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.

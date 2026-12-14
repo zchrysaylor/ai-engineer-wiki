@@ -147,3 +147,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidate: Devin & SWE-2 Flash (Cognition)
 - Updated candidates: Agent Memory Management, Agentic Security Incident Response
+
+## 2026-12-14T21:01:02.961Z — integrate-jff02Et8VvA
+
+- Integrated [Multiplayer Software Factories — Patrick Debois, Tessl](sources/2026-12-14-multiplayer-software-factories-patrick-debois-tessl-jff02e.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Added candidates: Speculative Merge Queues (Merge Trains), Intent Verification
+- Updated candidates: Agent Memory Management, Git Worktree Isolation for Coding Agents
