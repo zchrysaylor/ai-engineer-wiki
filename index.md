@@ -34,5 +34,6 @@
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
 - [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), AI Engineer, 2026-12-11.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.
+- [Warning: This Pull Request Contains Graphic Content](sources/2026-12-15-warning-this-pull-request-contains-graphic-content-8den90.md) — Stephen Chin (Neo4j) & Cassandra Chin (AIE Kids Day), AI Engineer, 2026-12-15.
 - [What It Takes to Run a Company on Agent Swarms](sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md) — Karan Vaidya (CTO & Co-Founder, Composio), AI Engineer, 2026-12-12.
 - [What Your AI Doesn't Know: The Latest Trends in Agent Searches](sources/2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-sea-4p4t9f.md) — Jeffrey Pinner (CTO, Exa), AI Engineer, 2026-12-10.

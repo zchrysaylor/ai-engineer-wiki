@@ -155,3 +155,10 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Added candidates: Speculative Merge Queues (Merge Trains), Intent Verification
 - Updated candidates: Agent Memory Management, Git Worktree Isolation for Coding Agents
+
+## 2026-12-15T15:00:50.561Z — integrate-8DEN90VhnRo
+
+- Integrated [Warning: This Pull Request Contains Graphic Content](sources/2026-12-15-warning-this-pull-request-contains-graphic-content-8den90.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Added candidate: Tracetoon & Relate (Neo4j)
