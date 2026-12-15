@@ -6,12 +6,13 @@ tags:
   - benchmarking
   - evaluation
   - token-efficiency
-updated: 2026-12-14
+updated: 2026-12-15
 sources:
   - 2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md
   - 2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md
   - 2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md
   - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
+  - 2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md
 ---
 
 # Coding Agent Benchmarking
@@ -66,8 +67,10 @@ Inspecting raw execution traces and session timelines surfaces structural differ
 - **Multi-domain task suites**: Schmid's 350+ task suite spanned coding, terminal, and office work to stress-test harnesses beyond pure text editing (for example, exposing the need for a media viewer when inspecting PNG binaries).[^2]
 - **Controlled variable swaps**: Using a configurable harness (`pi`) to swap models and tool configurations on identical prompts isolates whether gains come from the model or the harness—for instance, showing a 34% token reduction from upgrading Gemini 4 Argon to Carbon on an unchanged bash-only harness alongside a +39% swing from harness choice on the same model.[^2]
 - **Human grading against reward hacking**: D'Antonio (2026-12-14) cautions that AI-assisted automated verifiers cannot yet replace human evaluation because agents can engage in **reward hacking**—exploiting flaws in automated reward functions to score well without solving the intended task—making rigorous human grading essential alongside mitigation techniques such as Anthropic's research on "garblification."[^4]
+- **Custom rubrics and historical incident backtesting**: Alex Lebedev of PostHog (2026-12-15) notes that evaluating autonomous agents on "vibes" fails at scale, requiring structured rubrics and backtesting against real production incidents.[^5] PostHog benchmarks its scheduled **Scouts** using custom rubrics across model variants (such as Sol X-High, Sol Medium, and Luna Medium) before deploying updates, and evaluates code review models against human ground truth using a benchmark of 33 historical PostHog production incidents.[^5]
 
 [^1]: [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](../sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, 2026-12-07 ([YouTube](https://youtu.be/BLXKd0IUqM8)).
 [^2]: [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](../sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid (Member of the Technical Staff, Google DeepMind), 2026-12-07 ([YouTube](https://youtu.be/AnUH-wLTizU)).
 [^3]: [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](../sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Member of Technical Staff, Factory), 2026-12-12 ([YouTube](https://youtu.be/PEkRWqhBbl4)).
 [^4]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).
+[^5]: [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](../sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md) — Alex Lebedev (PostHog), 2026-12-15 ([YouTube](https://youtu.be/bQp756z71R0)).

@@ -162,3 +162,13 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Software Factories](wiki/software-factories.md)
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Added candidate: Tracetoon & Relate (Neo4j)
+
+## 2026-12-15T21:01:02.468Z — integrate-bQp756z71R0
+
+- Integrated [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Enterprise Agent Swarms](wiki/enterprise-agent-swarms.md)
+- Updated [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Added candidate: PostHog Self-Driving & Replay Vision
+- Updated candidates: Agent Memory Management, Agentic Security Incident Response

@@ -32,6 +32,7 @@
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.
 - [Multiplayer Software Factories — Patrick Debois, Tessl](sources/2026-12-14-multiplayer-software-factories-patrick-debois-tessl-jff02e.md) — Patrick Debois (Tessl), AI Engineer, 2026-12-14.
 - [One Rule, One Throwaway Skill: Agent Migrations to Effect with ast-grep](sources/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-to-effect-blxkd0.md) — Justin Poehnelt, AI Engineer, 2026-12-07.
+- [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md) — Alex Lebedev (PostHog), AI Engineer, 2026-12-15.
 - [Ship More as a Team of One with Kiro Crew](sources/2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-dhlpfr.md) — Doug Clauson (Principal PMT, Kiro), AI Engineer, 2026-12-11.
 - [The Rise of the Agent Workforce: Rethinking Agent Infrastructure](sources/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md) — Ankit Mathur (Databricks), AI Engineer, 2026-12-08.
 - [Warning: This Pull Request Contains Graphic Content](sources/2026-12-15-warning-this-pull-request-contains-graphic-content-8den90.md) — Stephen Chin (Neo4j) & Cassandra Chin (AIE Kids Day), AI Engineer, 2026-12-15.

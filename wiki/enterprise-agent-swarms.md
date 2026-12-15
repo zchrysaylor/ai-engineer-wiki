@@ -7,9 +7,10 @@ tags:
   - sre
   - agent-security
   - autonomous-workflows
-updated: 2026-12-12
+updated: 2026-12-15
 sources:
   - 2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md
+  - 2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md
 ---
 
 # Enterprise Agent Swarms
@@ -63,4 +64,14 @@ Across the average company's 106 SaaS applications, swarm agents should also be 
 - **Human-in-the-loop skill refinement**: In GTM swarms, human review feedback is systematically converted into persistent [agent skills](./agent-skills.md) and memory guidelines, mirroring the feedback-to-rule loops used in [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md).[^1]
 - **Token economics and swarm pruning**: LLM token costs represent a minor fraction of human salary overhead, making continuous swarm operation economical; however, teams must periodically prune swarms to eliminate redundant or duplicate sub-agents as workflows evolve.[^1]
 
+## Scheduled Domain Scouts and Persistent Scratchpad Memory (PostHog)
+
+Alex Lebedev of PostHog (2026-12-15) presents a complementary scheduled-agent pattern called **Scouts** within PostHog Self-Driving (see [Software Factories](./software-factories.md)): background agents running on hourly or daily intervals, each specialized for a bounded operational or engineering domain—such as feature flag cleanup, anomaly search, competitor analysis, flaky CI test detection (generating fixes that freeze test time windows), or CI security monitoring (detecting secret key leakage in CI log responses and autonomously raising PRs to redact sensitive environment variables).[^2]
+
+- **The Scout Loop**: Whereas Composio's Universal Swarm Loop (2026-12-12) terminates in Slack notifications, rollback recommendations, or human paging (`Trigger → Fan Out → Read → Judge → Report`),[^1] PostHog's Scout Loop incorporates durable memory and autonomous code remediation: `Skill → Schedule → Scratchpad/Memory → Report → Assess → Execute PR`.[^2]
+- **Persistent long-term scratchpad memory**: Scheduled background agents require durable memory—implemented as simple markdown files maintained inside long-lived sandboxes or dedicated LLM wiki stores—so they remember codebase quirks and avoid repeatedly flagging past false positives.[^2]
+- **Self-improvement and evaluation**: PostHog runs a Scout self-improvement loop in which Scouts review other Scouts' outputs to correct instructions and improve report precision autonomously, alongside rubric-based benchmarking across model variants before deploying updates (see [Coding Agent Benchmarking](./coding-agent-benchmarking.md)).[^2]
+- **Noise filtering to preserve team trust**: Guided by the principle that *"trust is earned by what you don't send,"* PostHog pairs Scouts with strict ROI pre-filtering and **Neural Inbox Ranking** (predicting whether engineers will Open, Action, or Fix a report within 7–30 days) because engineering teams quickly disable background agents that generate spam or trivial alerts.[^2]
+
 [^1]: [What It Takes to Run a Company on Agent Swarms](../sources/2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-uexsau.md) — Karan Vaidya (CTO & Co-Founder, Composio), 2026-12-12 ([YouTube](https://youtu.be/UexsaUJzmjg)).
+[^2]: [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](../sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md) — Alex Lebedev (PostHog), 2026-12-15 ([YouTube](https://youtu.be/bQp756z71R0)).
