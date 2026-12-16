@@ -180,3 +180,8 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Harness Design](wiki/agent-harness-design.md)
 - Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
 - Updated candidate: Kiro & Kiro Crew
+
+## 2026-12-16T21:08:26.342Z — source-retry-exhausted-d9EXwn1Eshs
+
+- Transient source retries exhausted for "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar" (d9EXwn1Eshs)
+- Reason: [RateLimitedError] {"error":{"code":402,"message":"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aist…
