@@ -22,6 +22,7 @@
 - [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), AI Engineer, 2026-12-09.
 - [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Google DeepMind), AI Engineer, 2026-12-09.
 - [Agentic Code Review with Omnigent](sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales & Bradford Chang (Databricks), AI Engineer, 2026-12-13.
+- [Build Your First Kiro Crew App](sources/2026-12-16-build-your-first-kiro-crew-app-5jxa7f.md) — Arundeep Nagaraj (AWS) & Dan Kiuna (AWS), AI Engineer, 2026-12-16.
 - [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), AI Engineer, 2026-12-08.
 - [Building a Safe Software Factory](sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Sonar), AI Engineer, 2026-12-10.
 - [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer & Giovanni D'Antonio (Cognition), AI Engineer, 2026-12-14.

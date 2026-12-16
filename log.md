@@ -172,3 +172,11 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Added candidate: PostHog Self-Driving & Replay Vision
 - Updated candidates: Agent Memory Management, Agentic Security Incident Response
+
+## 2026-12-16T15:00:48.960Z — integrate-5jxA7FRxFso
+
+- Integrated [Build Your First Kiro Crew App](sources/2026-12-16-build-your-first-kiro-crew-app-5jxa7f.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Updated [Autonomous Engineering Workflows](wiki/autonomous-engineering-workflows.md)
+- Updated candidate: Kiro & Kiro Crew

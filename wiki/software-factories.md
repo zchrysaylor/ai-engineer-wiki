@@ -9,7 +9,7 @@ tags:
   - coding-agents
   - human-in-the-loop
   - concurrency
-updated: 2026-12-15
+updated: 2026-12-16
 sources:
   - 2026-12-10-building-a-safe-software-factory-c3zw3i.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -23,6 +23,7 @@ sources:
   - 2026-12-14-multiplayer-software-factories-patrick-debois-tessl-jff02e.md
   - 2026-12-15-warning-this-pull-request-contains-graphic-content-8den90.md
   - 2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md
+  - 2026-12-16-build-your-first-kiro-crew-app-5jxa7f.md
 ---
 
 # Software Factories
@@ -58,7 +59,7 @@ Finch argues that automated software factories should operate **"dim, not dark"*
 
 ## High-Velocity Multi-Agent Factories (Kiro Crew)
 
-Doug Clauson of Kiro (2026-12-11) reports that bolting AI code generation onto legacy engineering processes typically yields only 1.1x–1.2x productivity gains, whereas an internal Amazon study found that frontier teams restructuring their workflows around AI achieved a median 4.5x gain in normalized deployment velocity, with top teams exceeding 10x+.[^5] Across **Kiro Crew**—an open-source multi-agent extension originally built internally at Amazon (scaling to over 40,000 internal users in under two months and accumulating 16,500+ merged external PRs at an average of 3,343 PRs per week across 330+ contributors)—only ~10% of merged PRs are brand new features; the remaining 90% consist of unit and integration tests, bug fixes, and UI/UX papercut refinements.[^5]
+Doug Clauson of Kiro (2026-12-11) reports that bolting AI code generation onto legacy engineering processes typically yields only 1.1x–1.2x productivity gains, whereas an internal Amazon study found that frontier teams restructuring their workflows around AI achieved a median 4.5x gain in normalized deployment velocity, with top teams exceeding 10x+.[^5] Across **Kiro Crew**—an Apache 2.0 open-source multi-agent platform originally built internally at Amazon on top of Kiro CLI (scaling from over 40,000 internal users in under two months to 70,000+ internal Amazon users and 4,800+ GitHub stars, and accumulating 16,500+ merged external PRs at an average of 3,343 PRs per week across 330+ contributors)—only ~10% of merged PRs are brand new features; the remaining 90% consist of unit and integration tests, bug fixes, and UI/UX papercut refinements.[^5][^13]
 
 From scaling Kiro Crew to orchestrator-managed multi-agent factories ("Ultra Mode", managing 50+ concurrent worker agents; see [Autonomous Engineering Workflows](./autonomous-engineering-workflows.md)), Clauson identifies four operational practices:[^5]
 
@@ -66,6 +67,15 @@ From scaling Kiro Crew to orchestrator-managed multi-agent factories ("Ultra Mod
 2. **Multi-Perspective Automated Code Review**: To break human review bottlenecks, manual code reviews are replaced by six specialized AI reviewers issuing a binary pass/fail (red/green) verdict: two Code Reviewers running on different model families (to avoid single-model blind spots), a Design reviewer for structural fit, a First Principles reviewer, a UX screenshot reviewer, and a Security scope reviewer.[^5] When a review fails, a dedicated `prepare-pr` skill agent pulls the feedback, applies fixes, and re-pushes the PR.[^5]
 3. **Teach Agents to Subtract**: Because unchecked LLMs tend to over-engineer and bloat codebases, retrospective agents periodically analyze convergence and prune unnecessary code, reinforced by strict roadmap feature tiering to curb scope creep.[^5]
 4. **Post-Merge Release Gate and Continuous Security**: Merging a PR is not treated as the final verification step; a **Release Gate** agent clones the repository, installs dependencies, builds the application, and validates core end-to-end user flows alongside hourly, daily, and continuous pen-testing agents.[^5]
+
+### Automated Issue Triage & Backlog Factory
+
+To handle high-volume issue backlogs—driven internally by ~195 new GitHub issues per day—Arundeep Nagaraj and Dan Kiuna of AWS (2026-12-16) demonstrate Kiro Crew's **Backlog Factory** app, a domain-specific Kanban interface built on Kiro Crew's app architecture (see [Agent Harness Design](./agent-harness-design.md)) that automates the pipeline from *Incoming Issue → Bug/Feature Classification → Reproduction & Triage → Fix/Review Loop → Final Human Merge*.[^13]
+
+- **Structured triage and automated labeling**: Agents evaluate incoming issues by verifying whether the issue targets the right problem, performing "Five Whys" root-cause analysis, and applying first-principles analysis, automating repository labels such as `needs-triage`, `needs-human`, `auto-fixable`, `drive-to-green`, and `crew: in-progress`.[^13]
+- **Kanban workflow and human decision lane**: Issues are sorted across functional columns (`Inbox`, `Triage`, `Reproduce`, `Fix & Review`, `Ready to Merge`, and `Needs You`), with the `Needs You` panel surfacing items that require explicit human decisions (`Agree`, `Build`, `Park`, or `Reject`) alongside AI-generated summaries and suggested action prompts.[^13]
+- **Parallel bug-reproduction helpers**: The main Backlog Factory agent batches incoming bugs and dispatches parallel helper sub-agents that independently execute CLI reproduction tests in local directories, capturing terminal outputs, stack traces, and failing command logs before returning verdicts to update the board.[^13]
+- **Local Fixer-Reviewer loop and push safety**: For issues marked for fixing, a fixer agent generates code changes on a local git branch while a reviewer agent evaluates diffs and test results in an iterative loop until passing ("green").[^13] Sub-agents operate strictly on local git branches and never push directly to GitHub; validated changes arrive in the `Ready to Merge` lane for final human review.[^13]
 
 ## Pragmatic Code Review and Preventing Code Decay
 
@@ -177,3 +187,4 @@ Talks in late 2026 reflect active debate over how software factories should veri
 [^10]: [Multiplayer Software Factories — Patrick Debois, Tessl](../sources/2026-12-14-multiplayer-software-factories-patrick-debois-tessl-jff02e.md) — Patrick Debois (Tessl), 2026-12-14 ([YouTube](https://youtu.be/jff02Et8VvA)).
 [^11]: [Warning: This Pull Request Contains Graphic Content](../sources/2026-12-15-warning-this-pull-request-contains-graphic-content-8den90.md) — Stephen Chin (Neo4j) & Cassandra Chin (AIE Kids Day), 2026-12-15 ([YouTube](https://youtu.be/8DEN90VhnRo)).
 [^12]: [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](../sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md) — Alex Lebedev (PostHog), 2026-12-15 ([YouTube](https://youtu.be/bQp756z71R0)).
+[^13]: [Build Your First Kiro Crew App](../sources/2026-12-16-build-your-first-kiro-crew-app-5jxa7f.md) — Arundeep Nagaraj (AWS) & Dan Kiuna (AWS), 2026-12-16 ([YouTube](https://youtu.be/5jxA7FRxFso)).
