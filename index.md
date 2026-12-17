@@ -13,6 +13,7 @@
 - [Coding Agent Benchmarking](wiki/coding-agent-benchmarking.md) — Methodologies and metrics for evaluating AI coding agents, moving beyond pass/fail accuracy to measure tokens per solved task, shortcuts, and behavioral trajectories.
 - [Coding Model Training](wiki/coding-model-training.md) — Training pipelines for software engineering models—covering pre-training, mid-training for domain capability injection, agentic reinforcement learning post-training, compact model tradeoffs, and reward hacking risks.
 - [Enterprise Agent Swarms](wiki/enterprise-agent-swarms.md) — Architectural patterns, operational loops, departmental use cases, and security rules for running internal company workflows on coordinated AI agent swarms.
+- [Personal AI Agents](wiki/personal-ai-agents.md) — Reference architecture, hybrid local-first component stack, messaging UX patterns, and proactive notification loops for building open-source personal AI agents.
 - [Software Factories](wiki/software-factories.md) — Architectural models, multiplayer concurrency primitives, and defense-in-depth verification loops for AI-automated software development lifecycles, balancing high-velocity agent code generation with structured merge evidence and human oversight.
 - [Voice and Audio Agents](wiki/voice-and-audio-agents.md) — Architectures, capabilities, and tradeoffs for voice-driven AI agents, covering intent-resolving speech transcription, prompt-based voice synthesis, native real-time multimodal WebSocket APIs, and cascaded vs. end-to-end audio pipelines.
 
@@ -22,6 +23,7 @@
 - [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](sources/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-sch-8y9s9n.md) — Philipp Schmid (Google DeepMind), AI Engineer, 2026-12-09.
 - [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](sources/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaef-g1vnak.md) — Thor Schaeff (Google DeepMind), AI Engineer, 2026-12-09.
 - [Agentic Code Review with Omnigent](sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales & Bradford Chang (Databricks), AI Engineer, 2026-12-13.
+- [Build a Personal Agent with Exa Search](sources/2026-12-17-build-a-personal-agent-with-exa-search-enfioh.md) — Jakub Hojsan (Exa), AI Engineer, 2026-12-17.
 - [Build Your First Kiro Crew App](sources/2026-12-16-build-your-first-kiro-crew-app-5jxa7f.md) — Arundeep Nagaraj (AWS) & Dan Kiuna (AWS), AI Engineer, 2026-12-16.
 - [Build Your Own Agent Harness with eve and Vercel](sources/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-8ysd9x.md) — Owen Kephart (Vercel), AI Engineer, 2026-12-08.
 - [Building a Safe Software Factory](sources/2026-12-10-building-a-safe-software-factory-c3zw3i.md) — Andrew Finch (Sonar), AI Engineer, 2026-12-10.

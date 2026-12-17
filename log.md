@@ -192,3 +192,12 @@ Append-only log of every wiki integration and permanent source failure.
 - Updated [Software Factories](wiki/software-factories.md)
 - Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
 - Updated candidate: Gitar (Sonar)
+
+## 2026-12-17T15:00:51.197Z — integrate-ENfIOhcxbWg
+
+- Integrated [Build a Personal Agent with Exa Search](sources/2026-12-17-build-a-personal-agent-with-exa-search-enfioh.md)
+- Created [Personal AI Agents](wiki/personal-ai-agents.md)
+- Updated [Agentic Web Search](wiki/agentic-web-search.md)
+- Updated [Agent Harness Design](wiki/agent-harness-design.md)
+- Added candidates: Mem0, Kernel (Browser Automation), Linq
+- Updated candidates: Exa & Exa Connect, Agent Memory Management
