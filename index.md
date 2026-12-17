@@ -28,6 +28,7 @@
 - [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer & Giovanni D'Antonio (Cognition), AI Engineer, 2026-12-14.
 - [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](sources/2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoe-pekrwq.md) — Luke Alvoeiro (Factory), AI Engineer, 2026-12-12.
 - [Forget AGI. You're Surrounded by Low-Hanging Fruit](sources/2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-zqhioi.md) — Lucas Meijer, AI Engineer, 2026-12-11.
+- [Hands-on Gitar: An AI Code Verification Agent for Your CI](sources/2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-d9exwn.md) — Taylor Luttrell-Williams (Sonar), AI Engineer, 2026-12-16.
 - [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](sources/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-sch-anuhwl.md) — Philipp Schmid, AI Engineer, 2026-12-07.
 - [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](sources/2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arc-8qajcr.md) — Francisco Javier Arceo (Baseten), AI Engineer, 2026-12-13.
 - [Machine Trust: Trustworthy by Design](sources/2026-12-06-machine-trust-trustworthy-by-design-uynie7.md) — CJ Avilla (Anthropic), AI Engineer, 2026-12-06.

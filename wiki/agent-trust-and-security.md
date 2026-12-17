@@ -8,7 +8,7 @@ tags:
   - least-privilege
   - observability
   - mcp
-updated: 2026-12-15
+updated: 2026-12-16
 sources:
   - 2026-12-06-machine-trust-trustworthy-by-design-uynie7.md
   - 2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrast-1kedac.md
@@ -19,6 +19,7 @@ sources:
   - 2026-12-13-agentic-code-review-with-omnigent-tqwejh.md
   - 2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md
   - 2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md
+  - 2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-d9exwn.md
 ---
 
 # Agent Trust and Security
@@ -96,7 +97,7 @@ When an agent misbehaves or is compromised, compartmentalized "walls"—narrow k
 
 For proactive posture checks, Anthropic provides the `/claude-api managed-agents-secure` Claude Code CLI skill to inspect agents, sessions, environments, and vaults and generate an automated security assessment.[^1] Similarly, Charlie Meyer of Cognition (2026-12-14) describes red-teaming coding agents against unauthenticated access, privilege escalation, cross-tenant data leaks, and third-party SBoM vulnerabilities, alongside using Devin for automated vulnerability triage—such as verifying exposure to a Node.js Brotli RCE advisory, bumping dependencies, opening fix PRs, and running tests directly from Slack.[^8]
 
-Beyond containing misbehaving agents, Ankit Mathur of Databricks describes applying isolated, branchable execution environments to **agentic security incident response** (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] When anomalous network egress is detected, an agent forks its conversation, memory, and sandbox state into parallel branches—each with a dedicated workspace copy and controlled network egress—to investigate competing hypotheses such as recent deployment changes versus compromised IAM credentials without risking production.[^2] Karan Vaidya of Composio (2026-12-12) highlights the urgency of automated defense: the window between patch availability and active exploitation shrank from 63 days (2018–2020) to negative 7 days in 2025, with 80–90% of state-backed hacking campaigns orchestrated autonomously by AI agents requiring only 4 to 6 human interventions, motivating Composio's continuous Security Swarm (a parent swarm analyzing CVE and vendor advisories every 3 hours and child swarms hunting 118 known incident types across 6 surface areas every 30 minutes).[^6] Similarly, Alex Lebedev of PostHog (2026-12-15) demonstrates a scheduled security **Scout** that detects secret key leakage inside CI log responses and autonomously raises a pull request to redact sensitive environment variables.[^9]
+Beyond containing misbehaving agents, Ankit Mathur of Databricks describes applying isolated, branchable execution environments to **agentic security incident response** (see [Branchable Agent Infrastructure](./branchable-agent-infrastructure.md)).[^2] When anomalous network egress is detected, an agent forks its conversation, memory, and sandbox state into parallel branches—each with a dedicated workspace copy and controlled network egress—to investigate competing hypotheses such as recent deployment changes versus compromised IAM credentials without risking production.[^2] Karan Vaidya of Composio (2026-12-12) highlights the urgency of automated defense: the window between patch availability and active exploitation shrank from 63 days (2018–2020) to negative 7 days in 2025, with 80–90% of state-backed hacking campaigns orchestrated autonomously by AI agents requiring only 4 to 6 human interventions, motivating Composio's continuous Security Swarm (a parent swarm analyzing CVE and vendor advisories every 3 hours and child swarms hunting 118 known incident types across 6 surface areas every 30 minutes).[^6] Similarly, Alex Lebedev of PostHog (2026-12-15) demonstrates a scheduled security **Scout** that detects secret key leakage inside CI log responses and autonomously raises a pull request to redact sensitive environment variables.[^9] At the pull-request verification stage, Taylor Luttrell-Williams of Sonar (2026-12-16) introduces **Agentic Security** within Gitar—built in partnership with OpenAI Daybreak—to detect vulnerabilities specific to AI-generated pull requests, including prompt injections, Log4Shell, and subtle authentication bypasses (see [Software Factories](./software-factories.md)).[^10]
 
 ## Tradeoffs & Open Questions
 
@@ -112,3 +113,4 @@ Beyond containing misbehaving agents, Ankit Mathur of Databricks describes apply
 [^7]: [Agentic Code Review with Omnigent](../sources/2026-12-13-agentic-code-review-with-omnigent-tqwejh.md) — Elise Gonzales (Product Manager, Databricks) & Bradford Chang (Solutions Architect, Databricks), 2026-12-13 ([YouTube](https://youtu.be/TqWEJhxcWzk)).
 [^8]: [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](../sources/2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-co-g5hszd.md) — Charlie Meyer (Security Product @ Cognition) & Giovanni D'Antonio (Research @ Cognition), 2026-12-14 ([YouTube](https://youtu.be/G5HSZdJKzCQ)).
 [^9]: [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](../sources/2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-ale-bqp756.md) — Alex Lebedev (PostHog), 2026-12-15 ([YouTube](https://youtu.be/bQp756z71R0)).
+[^10]: [Hands-on Gitar: An AI Code Verification Agent for Your CI](../sources/2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-d9exwn.md) — Taylor Luttrell-Williams (Sonar), 2026-12-16 ([YouTube](https://youtu.be/d9EXwn1Eshs)).

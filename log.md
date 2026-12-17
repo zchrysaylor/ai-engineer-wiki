@@ -185,3 +185,10 @@ Append-only log of every wiki integration and permanent source failure.
 
 - Transient source retries exhausted for "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar" (d9EXwn1Eshs)
 - Reason: [RateLimitedError] {"error":{"code":402,"message":"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aist…
+
+## 2026-12-17T12:31:09.652Z — integrate-d9EXwn1Eshs
+
+- Integrated [Hands-on Gitar: An AI Code Verification Agent for Your CI](sources/2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-d9exwn.md)
+- Updated [Software Factories](wiki/software-factories.md)
+- Updated [Agent Trust and Security](wiki/agent-trust-and-security.md)
+- Updated candidate: Gitar (Sonar)
